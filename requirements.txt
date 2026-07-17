@@ -1,32 +1,10 @@
-# Core MVP runs on the Python standard library.
-# Drawing ingestion (DXF / vector PDF) and reports:
+streamlit>=1.36.0
+pandas
+numpy>=1.26.0
 ezdxf>=1.1.0
 pdfplumber>=0.11.0
 reportlab>=4.0.0
 Pillow>=10.0.0
-pdf2image>=1.17.0
-# Optional UI/API/IFC:
-fastapi>=0.115.0
-uvicorn>=0.30.0
-streamlit>=1.36.0
-ifcopenshell>=0.8.0
-# Test-only (needed to run the FastAPI interface tests, which otherwise skip):
-# FastAPI's TestClient requires httpx, and multipart form parsing requires
-# python-multipart. With these installed, `pytest -m "not slow"` reports
-# 423 passed / 0 skipped; without them the API test skips (422 / 1).
-# pytest-timeout arms the release gate's per-test stall diagnostic so a
-# hanging test dumps its stack instead of failing silently.
-httpx>=0.27.0
-python-multipart>=0.0.9
-pytest-timeout>=2.3.0
-# Packaging:
-pyinstaller>=6.0.0
-# Machine-learning research harness (optional; NOT bundled in the exe — the
-# shipped runtime stays deterministic and dependency-light). Needed only to run
-#   python -m src.traceable_copilot.ml.train_all
-scikit-learn>=1.4.0
-numpy>=1.26.0
 matplotlib>=3.8.0
+scikit-learn>=1.4.0
 joblib>=1.3.0
-pandas
-python-docx
