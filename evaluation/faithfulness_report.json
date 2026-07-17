@@ -1,0 +1,311 @@
+{
+  "explanations_assessed": 621,
+  "grounded": 607,
+  "faithfulness_score": 0.9775,
+  "by_case": [
+    {
+      "case": "case_01_compliant_small_office.json",
+      "explanations": 17,
+      "grounded": 17,
+      "rate": 1.0
+    },
+    {
+      "case": "case_02_small_room_and_door.json",
+      "explanations": 17,
+      "grounded": 17,
+      "rate": 1.0
+    },
+    {
+      "case": "case_03_egress_risk.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_04_setback_risk.json",
+      "explanations": 13,
+      "grounded": 13,
+      "rate": 1.0
+    },
+    {
+      "case": "case_05_connectivity_risk.json",
+      "explanations": 18,
+      "grounded": 18,
+      "rate": 1.0
+    },
+    {
+      "case": "case_06_data_quality_gaps.json",
+      "explanations": 17,
+      "grounded": 17,
+      "rate": 1.0
+    },
+    {
+      "case": "case_07_school_occupancy_capacity.json",
+      "explanations": 19,
+      "grounded": 18,
+      "rate": 0.947
+    },
+    {
+      "case": "case_08_accessibility_fire_metadata.json",
+      "explanations": 17,
+      "grounded": 17,
+      "rate": 1.0
+    },
+    {
+      "case": "case_09_graph_disconnected_room.json",
+      "explanations": 15,
+      "grounded": 15,
+      "rate": 1.0
+    },
+    {
+      "case": "case_10_mixed_use_high_risk.json",
+      "explanations": 32,
+      "grounded": 32,
+      "rate": 1.0
+    },
+    {
+      "case": "case_11_undersized_room_area.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_12_narrow_room_width.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_13_narrow_egress_door.json",
+      "explanations": 20,
+      "grounded": 20,
+      "rate": 1.0
+    },
+    {
+      "case": "case_14_narrow_corridor.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_15_setback_violation.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_16_excessive_travel_distance.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_17_long_dead_end.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_18_unknown_room_use.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_19_missing_room_fields.json",
+      "explanations": 21,
+      "grounded": 21,
+      "rate": 1.0
+    },
+    {
+      "case": "case_20_insufficient_exits.json",
+      "explanations": 19,
+      "grounded": 18,
+      "rate": 0.947
+    },
+    {
+      "case": "case_21_multiple_defects.json",
+      "explanations": 24,
+      "grounded": 24,
+      "rate": 1.0
+    },
+    {
+      "case": "case_22_disconnected_room.json",
+      "explanations": 22,
+      "grounded": 22,
+      "rate": 1.0
+    },
+    {
+      "case": "case_23_missing_fire_rating.json",
+      "explanations": 19,
+      "grounded": 19,
+      "rate": 1.0
+    },
+    {
+      "case": "case_24_compliant_control_a.json",
+      "explanations": 18,
+      "grounded": 18,
+      "rate": 1.0
+    },
+    {
+      "case": "case_25_compliant_control_b.json",
+      "explanations": 18,
+      "grounded": 18,
+      "rate": 1.0
+    },
+    {
+      "case": "building_demo.json",
+      "explanations": 70,
+      "grounded": 68,
+      "rate": 0.971
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "explanations": 73,
+      "grounded": 63,
+      "rate": 0.863
+    }
+  ],
+  "ungrounded_examples": [
+    {
+      "case": "case_07_school_occupancy_capacity.json",
+      "finding_id": "F-001",
+      "clause_reference": "DEMO-EGRESS 4.4",
+      "citation_valid": true,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        7.0
+      ]
+    },
+    {
+      "case": "case_20_insufficient_exits.json",
+      "finding_id": "F-001",
+      "clause_reference": "DEMO-EGRESS 4.4",
+      "citation_valid": true,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        20.0
+      ]
+    },
+    {
+      "case": "building_demo.json",
+      "finding_id": "X-005",
+      "clause_reference": "",
+      "citation_valid": true,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        8.1,
+        60.0
+      ]
+    },
+    {
+      "case": "building_demo.json",
+      "finding_id": "X-006",
+      "clause_reference": "",
+      "citation_valid": true,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        8.1,
+        60.0
+      ]
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "finding_id": "SC-001",
+      "clause_reference": "EC2 6.1",
+      "citation_valid": false,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        2.0
+      ]
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "finding_id": "SC-002",
+      "clause_reference": "EC2 6.2",
+      "citation_valid": false,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        1.9,
+        2.4,
+        4.8
+      ]
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "finding_id": "SC-004",
+      "clause_reference": "EC2 6.1",
+      "citation_valid": false,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        2.0
+      ]
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "finding_id": "SC-005",
+      "clause_reference": "EC2 6.2",
+      "citation_valid": false,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        1.9,
+        2.4,
+        4.8
+      ]
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "finding_id": "SC-007",
+      "clause_reference": "EC2 6.1",
+      "citation_valid": false,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        2.0
+      ]
+    },
+    {
+      "case": "loaded_frame_demo.json",
+      "finding_id": "SC-008",
+      "clause_reference": "EC2 7.3.4",
+      "citation_valid": false,
+      "numeric_grounded": false,
+      "lexical_grounded": true,
+      "grounded": false,
+      "ungrounded_numbers": [
+        915.0,
+        1120.0
+      ]
+    }
+  ],
+  "adversarial_control": {
+    "genuine_explanation_passes": true,
+    "fabricated_explanation_rejected": true,
+    "fabricated_failure_reasons": {
+      "citation_invalid": true,
+      "numeric_ungrounded": true,
+      "ungrounded_numbers": [
+        9000.0,
+        42.0
+      ]
+    },
+    "metric_has_teeth": true
+  }
+}

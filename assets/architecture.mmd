@@ -1,0 +1,14 @@
+flowchart LR
+  A[IFC / BIM / JSON Input] --> B[Design Normalization]
+  B --> C[Assumption + Data Quality Engine]
+  B --> D[Occupancy Estimator]
+  B --> E[Egress Graph Builder]
+  C --> F[Deterministic Rule Engine]
+  D --> F
+  E --> F
+  F --> G[Clause Retrieval]
+  G --> H[Risk Scoring + Evidence Hashes]
+  H --> I[Markdown / JSON / HTML Reports]
+  H --> J[FastAPI]
+  H --> K[Streamlit UI]
+  H --> L[Human Review Feedback Loop]

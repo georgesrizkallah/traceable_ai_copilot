@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.env
+# Streamlit local secrets: .streamlit/secrets.toml.example tells you to copy it
+# to secrets.toml for local password-protected runs. That copy holds a real
+# password and must NEVER be committed — on Community Cloud the password is set
+# in the app's Settings -> Secrets box instead, never in the repo.
+.streamlit/secrets.toml
+*.log
+.DS_Store
+/tmp/
+CodeTraceAI_Review_Cockpit.html
+*.sqlite
+*.db
+outputs/
+# Working material kept locally but not part of the submission or the public
+# repository: superseded drafts, planning notes, and commercial/pitch documents.
+archive_not_submitted/

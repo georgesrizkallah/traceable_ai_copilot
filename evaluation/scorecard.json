@@ -1,0 +1,598 @@
+{
+  "architectural_benchmark": {
+    "case_count": 10,
+    "rows": [
+      {
+        "actual": [],
+        "case": "case_01_compliant_small_office.json",
+        "expected": [],
+        "extra": [],
+        "hit": [],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "accessible_door_width",
+          "min_door_width",
+          "min_room_area",
+          "min_room_width"
+        ],
+        "case": "case_02_small_room_and_door.json",
+        "expected": [
+          "accessible_door_width",
+          "min_door_width",
+          "min_room_area",
+          "min_room_width"
+        ],
+        "extra": [],
+        "hit": [
+          "accessible_door_width",
+          "min_door_width",
+          "min_room_area",
+          "min_room_width"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "max_computed_travel_distance",
+          "max_dead_end_corridor",
+          "max_travel_distance",
+          "min_corridor_width",
+          "min_egress_capacity",
+          "min_exit_count_by_occupancy"
+        ],
+        "case": "case_03_egress_risk.json",
+        "expected": [
+          "max_computed_travel_distance",
+          "max_dead_end_corridor",
+          "max_travel_distance",
+          "min_corridor_width",
+          "min_egress_capacity",
+          "min_exit_count_by_occupancy"
+        ],
+        "extra": [],
+        "hit": [
+          "max_computed_travel_distance",
+          "max_dead_end_corridor",
+          "max_travel_distance",
+          "min_corridor_width",
+          "min_egress_capacity",
+          "min_exit_count_by_occupancy"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "min_setback"
+        ],
+        "case": "case_04_setback_risk.json",
+        "expected": [
+          "min_setback"
+        ],
+        "extra": [],
+        "hit": [
+          "min_setback"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "door_connectivity",
+          "max_computed_travel_distance",
+          "required_room_fields",
+          "room_has_door"
+        ],
+        "case": "case_05_connectivity_risk.json",
+        "expected": [
+          "door_connectivity",
+          "max_computed_travel_distance",
+          "room_has_door"
+        ],
+        "extra": [
+          "required_room_fields"
+        ],
+        "hit": [
+          "door_connectivity",
+          "max_computed_travel_distance",
+          "room_has_door"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "max_computed_travel_distance",
+          "min_egress_capacity",
+          "min_setback",
+          "required_project_fields",
+          "required_room_fields",
+          "room_has_door",
+          "unknown_room_use"
+        ],
+        "case": "case_06_data_quality_gaps.json",
+        "expected": [
+          "max_computed_travel_distance",
+          "min_setback",
+          "required_project_fields",
+          "required_room_fields",
+          "room_has_door",
+          "unknown_room_use"
+        ],
+        "extra": [
+          "min_egress_capacity"
+        ],
+        "hit": [
+          "max_computed_travel_distance",
+          "min_setback",
+          "required_project_fields",
+          "required_room_fields",
+          "room_has_door",
+          "unknown_room_use"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "min_corridor_width",
+          "min_egress_capacity",
+          "min_exit_count_by_occupancy"
+        ],
+        "case": "case_07_school_occupancy_capacity.json",
+        "expected": [
+          "min_corridor_width",
+          "min_egress_capacity",
+          "min_exit_count_by_occupancy"
+        ],
+        "extra": [],
+        "hit": [
+          "min_corridor_width",
+          "min_egress_capacity",
+          "min_exit_count_by_occupancy"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "accessible_door_width",
+          "fire_rating_presence",
+          "min_door_width"
+        ],
+        "case": "case_08_accessibility_fire_metadata.json",
+        "expected": [
+          "accessible_door_width",
+          "fire_rating_presence",
+          "min_door_width"
+        ],
+        "extra": [],
+        "hit": [
+          "accessible_door_width",
+          "fire_rating_presence",
+          "min_door_width"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "max_computed_travel_distance"
+        ],
+        "case": "case_09_graph_disconnected_room.json",
+        "expected": [
+          "max_computed_travel_distance"
+        ],
+        "extra": [],
+        "hit": [
+          "max_computed_travel_distance"
+        ],
+        "missed": [],
+        "passed": true
+      },
+      {
+        "actual": [
+          "accessible_door_width",
+          "exit_separation_ratio",
+          "fire_rating_presence",
+          "max_computed_travel_distance",
+          "max_dead_end_corridor",
+          "min_corridor_width",
+          "min_door_width",
+          "min_room_area",
+          "min_room_width",
+          "min_setback"
+        ],
+        "case": "case_10_mixed_use_high_risk.json",
+        "expected": [
+          "accessible_door_width",
+          "fire_rating_presence",
+          "max_computed_travel_distance",
+          "max_dead_end_corridor",
+          "min_corridor_width",
+          "min_door_width",
+          "min_egress_capacity",
+          "min_room_area",
+          "min_room_width",
+          "min_setback"
+        ],
+        "extra": [
+          "exit_separation_ratio"
+        ],
+        "hit": [
+          "accessible_door_width",
+          "fire_rating_presence",
+          "max_computed_travel_distance",
+          "max_dead_end_corridor",
+          "min_corridor_width",
+          "min_door_width",
+          "min_room_area",
+          "min_room_width",
+          "min_setback"
+        ],
+        "missed": [
+          "min_egress_capacity"
+        ],
+        "passed": false
+      }
+    ],
+    "rule_precision": 0.923,
+    "rule_recall": 0.973
+  },
+  "demos": {
+    "bim_ifc": {
+      "code_profile": "generic_demo",
+      "disciplines": {
+        "drawing_extraction": {
+          "fail": 0,
+          "pass": 0,
+          "total": 1,
+          "warning": 0
+        },
+        "qa_qc": {
+          "fail": 0,
+          "pass": 0,
+          "total": 13,
+          "warning": 0
+        },
+        "structural": {
+          "fail": 1,
+          "pass": 15,
+          "total": 17,
+          "warning": 1
+        },
+        "structural_analysis": {
+          "fail": 0,
+          "pass": 0,
+          "total": 7,
+          "warning": 1
+        },
+        "water_retaining": {
+          "fail": 0,
+          "pass": 6,
+          "total": 6,
+          "warning": 0
+        }
+      },
+      "grounded_fraction": 1.0,
+      "path": "data/structural/water_tank_bim.ifc",
+      "total_findings": 44
+    },
+    "multidiscipline": {
+      "code_profile": "generic_demo",
+      "disciplines": {
+        "accessibility": {
+          "fail": 3,
+          "pass": 3,
+          "total": 8,
+          "warning": 2
+        },
+        "architectural": {
+          "fail": 6,
+          "pass": 0,
+          "total": 23,
+          "warning": 16
+        },
+        "coordination": {
+          "fail": 4,
+          "pass": 2,
+          "total": 6,
+          "warning": 0
+        },
+        "drawing_extraction": {
+          "fail": 0,
+          "pass": 0,
+          "total": 1,
+          "warning": 0
+        },
+        "environmental": {
+          "fail": 0,
+          "pass": 3,
+          "total": 9,
+          "warning": 6
+        },
+        "fire": {
+          "fail": 1,
+          "pass": 4,
+          "total": 7,
+          "warning": 2
+        },
+        "mep": {
+          "fail": 1,
+          "pass": 1,
+          "total": 5,
+          "warning": 3
+        },
+        "plumbing": {
+          "fail": 0,
+          "pass": 1,
+          "total": 3,
+          "warning": 2
+        },
+        "qa_qc": {
+          "fail": 0,
+          "pass": 0,
+          "total": 8,
+          "warning": 0
+        }
+      },
+      "grounded_fraction": 1.0,
+      "path": "data/multidiscipline/building_demo.json",
+      "total_findings": 70
+    },
+    "multidiscipline_ibc": {
+      "code_profile": "ibc_based_demo",
+      "disciplines": {
+        "accessibility": {
+          "fail": 3,
+          "pass": 4,
+          "total": 8,
+          "warning": 1
+        },
+        "architectural": {
+          "fail": 6,
+          "pass": 0,
+          "total": 23,
+          "warning": 16
+        },
+        "coordination": {
+          "fail": 4,
+          "pass": 2,
+          "total": 6,
+          "warning": 0
+        },
+        "drawing_extraction": {
+          "fail": 0,
+          "pass": 0,
+          "total": 1,
+          "warning": 0
+        },
+        "environmental": {
+          "fail": 0,
+          "pass": 3,
+          "total": 9,
+          "warning": 6
+        },
+        "fire": {
+          "fail": 1,
+          "pass": 4,
+          "total": 7,
+          "warning": 2
+        },
+        "mep": {
+          "fail": 1,
+          "pass": 1,
+          "total": 5,
+          "warning": 3
+        },
+        "plumbing": {
+          "fail": 0,
+          "pass": 1,
+          "total": 3,
+          "warning": 2
+        },
+        "qa_qc": {
+          "fail": 0,
+          "pass": 0,
+          "total": 8,
+          "warning": 0
+        }
+      },
+      "grounded_fraction": 1.0,
+      "path": "data/multidiscipline/building_demo.json",
+      "total_findings": 70
+    },
+    "structural": {
+      "code_profile": "generic_demo",
+      "disciplines": {
+        "qa_qc": {
+          "fail": 0,
+          "pass": 0,
+          "total": 13,
+          "warning": 0
+        },
+        "structural": {
+          "fail": 3,
+          "pass": 21,
+          "total": 25,
+          "warning": 1
+        },
+        "structural_analysis": {
+          "fail": 0,
+          "pass": 0,
+          "total": 7,
+          "warning": 1
+        },
+        "water_retaining": {
+          "fail": 1,
+          "pass": 6,
+          "total": 10,
+          "warning": 2
+        }
+      },
+      "grounded_fraction": 1.0,
+      "path": "data/structural/water_tank_demo.json",
+      "total_findings": 55
+    },
+    "structural_ga_dxf": {
+      "code_profile": "generic_demo",
+      "disciplines": {
+        "accessibility": {
+          "fail": 0,
+          "pass": 1,
+          "total": 1,
+          "warning": 0
+        },
+        "architectural": {
+          "fail": 0,
+          "pass": 0,
+          "total": 3,
+          "warning": 2
+        },
+        "fire": {
+          "fail": 0,
+          "pass": 3,
+          "total": 3,
+          "warning": 0
+        },
+        "geotechnical": {
+          "fail": 2,
+          "pass": 4,
+          "total": 15,
+          "warning": 1
+        },
+        "qa_qc": {
+          "fail": 0,
+          "pass": 0,
+          "total": 17,
+          "warning": 0
+        },
+        "steel": {
+          "fail": 2,
+          "pass": 8,
+          "total": 10,
+          "warning": 0
+        },
+        "structural": {
+          "fail": 6,
+          "pass": 30,
+          "total": 39,
+          "warning": 3
+        },
+        "structural_analysis": {
+          "fail": 0,
+          "pass": 0,
+          "total": 7,
+          "warning": 1
+        }
+      },
+      "grounded_fraction": 1.0,
+      "path": "data/drawings/structural_ga_demo.dxf",
+      "total_findings": 95
+    }
+  },
+  "disciplines_covered": [
+    "accessibility",
+    "architectural",
+    "coordination",
+    "drawing_extraction",
+    "environmental",
+    "fire",
+    "geotechnical",
+    "mep",
+    "plumbing",
+    "qa_qc",
+    "steel",
+    "structural",
+    "structural_analysis",
+    "water_retaining"
+  ],
+  "expanded_benchmark": {
+    "by_tier": {
+      "easy": {
+        "cases": 7,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 6
+      },
+      "hard": {
+        "cases": 3,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 10
+      },
+      "medium": {
+        "cases": 5,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 7
+      },
+      "unspecified": {
+        "cases": 10,
+        "f1": 0.96,
+        "fn": 1,
+        "fp": 2,
+        "precision": 0.9474,
+        "recall": 0.973,
+        "tp": 36
+      }
+    },
+    "n_cases": 25,
+    "negative_controls": {
+      "clean": 3,
+      "count": 3
+    },
+    "overall": {
+      "f1": 0.9752,
+      "fn": 1,
+      "fp": 2,
+      "precision": 0.9672,
+      "recall": 0.9833,
+      "tp": 59
+    }
+  },
+  "faithfulness": {
+    "adversarial_control": {
+      "fabricated_explanation_rejected": true,
+      "fabricated_failure_reasons": {
+        "citation_invalid": true,
+        "numeric_ungrounded": true,
+        "ungrounded_numbers": [
+          9000.0,
+          42.0
+        ]
+      },
+      "genuine_explanation_passes": true,
+      "metric_has_teeth": true
+    },
+    "explanations_assessed": 621,
+    "faithfulness_score": 0.9775
+  },
+  "machine_learning": {
+    "anomaly_detection_rate": 0.8,
+    "building_cv_roc_auc": 0.9964,
+    "retrieval_hard_mrr_semantic": 0.9556,
+    "rl_norm_return": 0.9981,
+    "structural_cv_roc_auc": 0.9958
+  },
+  "test_coverage": {
+    "covered_lines": 8404,
+    "line_coverage_percent": 86.2,
+    "missing_lines": 1348,
+    "n_files": 161,
+    "num_statements": 9752
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "profile_id": "generic_demo",
+  "jurisdiction": "Generic baseline (demonstration)",
+  "description": "The default illustrative thresholds used throughout the prototype.",
+  "disclaimer": "demo_profile_not_legal_code",
+  "overrides": {}
+}

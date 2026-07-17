@@ -1,0 +1,43 @@
+{
+  "task": "failure classification \u2014 comparative model zoo",
+  "n_samples": 1500,
+  "seed": 7,
+  "models": {
+    "logistic": {
+      "accuracy": 0.904,
+      "f1": 0.8922,
+      "roc_auc": 0.9541,
+      "pr_auc": 0.9612,
+      "brier": 0.0746
+    },
+    "mlp": {
+      "accuracy": 0.8587,
+      "f1": 0.8427,
+      "roc_auc": 0.9331,
+      "pr_auc": 0.9394,
+      "brier": 0.0999
+    },
+    "random_forest": {
+      "accuracy": 0.928,
+      "f1": 0.9235,
+      "roc_auc": 0.9861,
+      "pr_auc": 0.9831,
+      "brier": 0.0555
+    },
+    "gradient_boosting": {
+      "accuracy": 0.9627,
+      "f1": 0.9586,
+      "roc_auc": 0.9935,
+      "pr_auc": 0.9922,
+      "brier": 0.0312
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.9733,
+      "f1": 0.9706,
+      "roc_auc": 0.9974,
+      "pr_auc": 0.9967,
+      "brier": 0.0205
+    }
+  },
+  "best_by_roc_auc": "hist_gradient_boosting"
+}

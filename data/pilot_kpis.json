@@ -1,0 +1,31 @@
+{
+  "pilot_duration_weeks": 8,
+  "primary_kpis": [
+    {
+      "kpi": "review_time_reduction",
+      "target": "30-50% reduction in repetitive early checks"
+    },
+    {
+      "kpi": "high_risk_recall",
+      "target": ">=90% on agreed benchmark cases"
+    },
+    {
+      "kpi": "citation_traceability",
+      "target": ">=95% findings linked to a rule/clause reference"
+    },
+    {
+      "kpi": "designer_actionability",
+      "target": ">=4/5 average rating from pilot reviewers"
+    }
+  ],
+  "guardrail_kpis": [
+    {
+      "kpi": "false_legal_certification_claims",
+      "target": "0"
+    },
+    {
+      "kpi": "uncited_ai_claims_in_reports",
+      "target": "0"
+    }
+  ]
+}

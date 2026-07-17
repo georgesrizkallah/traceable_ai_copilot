@@ -1,0 +1,87 @@
+{
+  "label_shuffle_test": {
+    "real_label_auc": 0.9618,
+    "shuffled_label_auc_mean": 0.5015,
+    "shuffled_label_auc_std": 0.0464,
+    "collapses_to_chance": true,
+    "interpretation": "Shuffled-label AUC ~0.5 confirms the signal is in the feature-label relationship, not leakage or an evaluation artefact."
+  },
+  "learning_curve": {
+    "points": [
+      {
+        "n_train": 210,
+        "train_auc": 0.5651,
+        "test_auc": 0.5557
+      },
+      {
+        "n_train": 420,
+        "train_auc": 0.9382,
+        "test_auc": 0.9115
+      },
+      {
+        "n_train": 840,
+        "train_auc": 0.9582,
+        "test_auc": 0.9297
+      },
+      {
+        "n_train": 1680,
+        "train_auc": 0.9539,
+        "test_auc": 0.9447
+      },
+      {
+        "n_train": 2940,
+        "train_auc": 0.9626,
+        "test_auc": 0.9567
+      },
+      {
+        "n_train": 4200,
+        "train_auc": 0.992,
+        "test_auc": 0.9842
+      }
+    ],
+    "final_generalisation_gap": 0.0078,
+    "interpretation": "A small train/test gap at full size indicates the model is not badly over-fitting; a flat tail indicates added data yields little."
+  },
+  "feature_group_ablation": {
+    "baseline_auc": 0.9618,
+    "ablations": {
+      "cover_exposure": {
+        "auc_without_group": 0.9469,
+        "auc_drop": 0.015,
+        "n_features_removed": 2
+      },
+      "reinforcement": {
+        "auc_without_group": 0.9479,
+        "auc_drop": 0.014,
+        "n_features_removed": 7
+      },
+      "geometry": {
+        "auc_without_group": 0.9587,
+        "auc_drop": 0.0032,
+        "n_features_removed": 5
+      },
+      "water_retaining": {
+        "auc_without_group": 0.9682,
+        "auc_drop": -0.0064,
+        "n_features_removed": 3
+      }
+    },
+    "interpretation": "The group whose removal drops AUC most carries the most non-redundant signal."
+  },
+  "expected_calibration_error": {
+    "expected_calibration_error": 0.0329,
+    "bins": 10,
+    "interpretation": "ECE is the average gap between predicted confidence and observed accuracy; lower is better-calibrated."
+  },
+  "distribution_shift_test": {
+    "in_distribution_auc": 0.9618,
+    "shifted_auc": 0.8854,
+    "degradation": 0.0765,
+    "interpretation": "AUC drop under geometric shift estimates how far the model can be trusted beyond the distribution it was trained on. This is a limitation, not a defect: production needs real, varied data."
+  },
+  "circularity_analysis": {
+    "linear_auc": 0.9449,
+    "shallow_tree_auc": 0.9183,
+    "interpretation": "Because labels come from threshold rules, even a linear model and a depth-3 tree recover much of the signal. The neural net's marginal gain over these is the honest measure of what 'learning' adds here; the value of the ML layer is in anomaly detection, ranking, calibrated uncertainty and the upgrade path to real labels, not in beating the rules it was trained on."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Traceable AEC Copilot Design Case",
+  "type": "object",
+  "required": ["project", "rooms", "doors", "exits"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["name", "building_type", "code_profile", "jurisdiction", "design_stage"],
+      "properties": {
+        "name": {"type": "string"},
+        "building_type": {"type": "string"},
+        "code_profile": {"type": "string"},
+        "jurisdiction": {"type": "string"},
+        "design_stage": {"type": "string"},
+        "floor_diagonal_m": {"type": "number"},
+        "exit_separation_m": {"type": "number"}
+      }
+    },
+    "rooms": {"type": "array", "items": {"type": "object"}},
+    "doors": {"type": "array", "items": {"type": "object"}},
+    "corridors": {"type": "array", "items": {"type": "object"}},
+    "adjacency": {"type": "array", "items": {"type": "object"}},
+    "egress_paths": {"type": "array", "items": {"type": "object"}},
+    "exits": {"type": "array", "items": {"type": "object"}},
+    "setbacks": {"type": "object"},
+    "occupant_load": {"type": "number"}
+  }
+}

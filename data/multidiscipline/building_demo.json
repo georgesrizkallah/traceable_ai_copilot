@@ -1,0 +1,54 @@
+{
+  "project": {
+    "name": "Civic Center — Multi-discipline Demo",
+    "building_type": "assembly",
+    "code_profile": "demo_profile_not_legal_code",
+    "num_storeys": 5,
+    "public": true,
+    "systems": {
+      "sprinklered": false,
+      "extinguisher_count": 6,
+      "panel_kva": 250,
+      "wc_count": 8,
+      "accessible_wc_count": 0,
+      "drains": [
+        {"id": "DR-1", "dia_mm": 100, "slope": 0.02},
+        {"id": "DR-2", "dia_mm": 100, "fall_mm": 30, "run_m": 12}
+      ],
+      "ramps": [
+        {"id": "RMP-1", "rise_m": 0.6, "run_m": 8.0},
+        {"id": "RMP-2", "rise_m": 0.5, "run_m": 4.0}
+      ],
+      "equipment": [
+        {"id": "AHU-1", "load_kw": 90},
+        {"id": "CHILLER-1", "load_kw": 110},
+        {"id": "PUMPS", "load_kw": 40}
+      ],
+      "ducts": [
+        {"id": "SUP-1", "crosses_compartment": true, "fire_damper": false},
+        {"id": "EXT-1", "crosses_compartment": true, "fire_damper": true}
+      ]
+    }
+  },
+  "rooms": [
+    {"id": "HALL-1", "name": "Main Assembly Hall", "use": "assembly", "area_m2": 1450,
+     "width_m": 30, "occupants": 600, "glazing_area_m2": 95, "facade_area_m2": 320,
+     "lighting_power_w": 18500, "ventilation_provided_l_s": 2400},
+    {"id": "OFF-1", "name": "Administration", "use": "office", "area_m2": 240,
+     "width_m": 12, "occupants": 24, "glazing_area_m2": 14, "facade_area_m2": 60,
+     "lighting_power_w": 2640, "ventilation_provided_l_s": 180},
+    {"id": "CLS-1", "name": "Education Room", "use": "classroom", "area_m2": 90,
+     "width_m": 9, "occupants": 30, "glazing_area_m2": 6, "facade_area_m2": 30,
+     "lighting_power_w": 1080, "ventilation_provided_l_s": 110},
+    {"id": "COR-1", "name": "Main Corridor", "use": "corridor", "area_m2": 120,
+     "width_m": 1.05, "occupants": 0},
+    {"id": "ELEC-1", "name": "Electrical Switchroom", "use": "electrical", "area_m2": 18,
+     "width_m": 0.8, "equipment_clearance_m": 0.8}
+  ],
+  "doors": [
+    {"id": "D-A", "width_m": 1.5, "is_egress": true, "on_accessible_route": true},
+    {"id": "D-B", "width_m": 0.78, "on_accessible_route": true},
+    {"id": "D-C", "width_m": 0.9, "is_egress": true},
+    {"id": "D-D", "width_m": 0.82, "is_egress": true, "on_accessible_route": true}
+  ]
+}

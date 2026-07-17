@@ -1,0 +1,37 @@
+rule DSL-MIN-HABITABLE-AREA:
+    scope room
+    applies when room.use in ["bedroom", "living", "habitable", "office"]
+    require room.area_m2 >= 7.0
+    clause DEMO-ARCH-AREA-1
+    basis code
+    severity fail
+    priority P1
+    message "Room {room.id} area {room.area_m2} m^2 is below the 7.0 m^2 habitable minimum."
+
+rule DSL-MIN-ROOM-WIDTH:
+    scope room
+    applies when room.use in ["bedroom", "living", "habitable"]
+    require room.width_m >= 2.1
+    clause DEMO-ARCH-WIDTH-1
+    basis code
+    severity fail
+    message "Room {room.id} clear width {room.width_m} m is below the 2.1 m minimum."
+
+rule DSL-CEILING-HEIGHT:
+    scope room
+    applies when room.use in ["habitable", "living", "bedroom", "office"]
+    require room.height_m >= 2.4
+    clause DEMO-ARCH-HEIGHT-1
+    basis good_practice
+    severity warning
+    message "Room {room.id} ceiling height {room.height_m} m is below the recommended 2.4 m."
+
+rule DSL-EGRESS-DOOR-WIDTH:
+    scope door
+    applies when door.is_egress == true
+    require door.width_m >= 0.85
+    clause DEMO-ARCH-DOOR-1
+    basis code
+    severity fail
+    priority P1
+    message "Egress door {door.id} clear width {door.width_m} m is below the 0.85 m minimum."

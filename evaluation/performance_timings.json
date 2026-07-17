@@ -1,0 +1,6 @@
+{
+  "note": "wallclock timings \u2014 excluded from the reproducibility claim by design",
+  "performance": {
+    "status": "not run (include_performance=False; timings excluded from the reproducibility path by design)"
+  }
+}

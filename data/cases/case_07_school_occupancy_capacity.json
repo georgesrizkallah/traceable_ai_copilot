@@ -1,0 +1,100 @@
+{
+  "project": {
+    "building_type": "education",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 55.0,
+    "exit_separation_m": 18.0,
+    "name": "Case 07 - School Occupancy and Capacity"
+  },
+  "rooms": [
+    {
+      "id": "C701",
+      "name": "Classroom A",
+      "use": "classroom",
+      "area_m2": 70.0,
+      "width_m": 7.0,
+      "doors": [
+        "D701"
+      ]
+    },
+    {
+      "id": "C702",
+      "name": "Classroom B",
+      "use": "classroom",
+      "area_m2": 80.0,
+      "width_m": 7.5,
+      "doors": [
+        "D702"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D701",
+      "width_m": 0.9,
+      "connects": [
+        "C701",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D702",
+      "width_m": 0.9,
+      "connects": [
+        "C702",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-EXIT",
+      "width_m": 1.0,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 1.05,
+      "dead_end_length_m": 2.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "C701",
+      "to": "CORR-1",
+      "distance_m": 8.0
+    },
+    {
+      "from": "C702",
+      "to": "CORR-1",
+      "distance_m": 10.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 12.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 55,
+      "serves": [
+        "CORR-1"
+      ]
+    }
+  ],
+  "setbacks": {
+    "front_m": 4.0
+  }
+}

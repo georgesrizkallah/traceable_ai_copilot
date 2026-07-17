@@ -1,0 +1,88 @@
+{
+  "task": "multi-discipline building failure prediction",
+  "disciplines": [
+    "fire",
+    "mep",
+    "plumbing",
+    "accessibility",
+    "environmental"
+  ],
+  "n_samples": 1200,
+  "n_features": 20,
+  "folds": 5,
+  "seed": 11,
+  "class_balance": {
+    "fail": 580,
+    "pass": 620
+  },
+  "cv_mlp": {
+    "roc_auc_mean": 0.9879,
+    "roc_auc_std": 0.0048,
+    "f1_mean": 0.95,
+    "f1_std": 0.0048,
+    "accuracy_mean": 0.9508,
+    "accuracy_std": 0.0055
+  },
+  "cv_logistic_baseline": {
+    "roc_auc_mean": 0.9937,
+    "roc_auc_std": 0.0028
+  },
+  "test_point": {
+    "accuracy": 0.95,
+    "f1": 0.9495,
+    "roc_auc": 0.992
+  },
+  "discipline_multiclass": {
+    "accuracy": 0.7586,
+    "macro_f1": 0.5993,
+    "classes": [
+      "accessibility",
+      "environmental",
+      "fire",
+      "mep",
+      "plumbing"
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "accessible_wc",
+      "importance": 0.05096,
+      "std": 0.00668
+    },
+    {
+      "feature": "sprinklered",
+      "importance": 0.03329,
+      "std": 0.00905
+    },
+    {
+      "feature": "mean_lighting_power_density",
+      "importance": 0.02359,
+      "std": 0.00341
+    },
+    {
+      "feature": "mean_glazing_fraction",
+      "importance": 0.01964,
+      "std": 0.00388
+    },
+    {
+      "feature": "min_door_width_m",
+      "importance": 0.01265,
+      "std": 0.00399
+    },
+    {
+      "feature": "mean_vent_per_m2",
+      "importance": 0.00898,
+      "std": 0.00446
+    },
+    {
+      "feature": "max_lighting_power_density",
+      "importance": 0.00388,
+      "std": 0.00207
+    },
+    {
+      "feature": "max_occupant_density",
+      "importance": 0.00259,
+      "std": 0.00111
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "question_id": "Q-001",
+    "question": "Which rule supports graph-computed egress travel distance findings?",
+    "expected_rule_ids": [
+      "EG-R003"
+    ],
+    "expected_clause_references": [
+      "DEMO-EGRESS 4.3"
+    ]
+  },
+  {
+    "question_id": "Q-002",
+    "question": "What evidence is needed when a room has no door or inaccessible layout?",
+    "expected_rule_ids": [
+      "LAY-R001"
+    ],
+    "expected_clause_references": [
+      "DEMO-LAYOUT 6.1"
+    ]
+  },
+  {
+    "question_id": "Q-003",
+    "question": "Which rule checks minimum egress door width?",
+    "expected_rule_ids": [
+      "EG-R001"
+    ],
+    "expected_clause_references": [
+      "DEMO-EGRESS 4.1"
+    ]
+  },
+  {
+    "question_id": "Q-004",
+    "question": "How does the prototype treat missing project metadata?",
+    "expected_rule_ids": [
+      "DATA-R001"
+    ],
+    "expected_clause_references": [
+      "DEMO-DATA 1.1"
+    ]
+  },
+  {
+    "question_id": "Q-005",
+    "question": "Which rule checks exit count based on occupant load?",
+    "expected_rule_ids": [
+      "EG-R004"
+    ],
+    "expected_clause_references": [
+      "DEMO-EGRESS 4.4"
+    ]
+  },
+  {
+    "question_id": "Q-006",
+    "question": "What rule covers missing fire rating metadata?",
+    "expected_rule_ids": [
+      "FIRE-R001"
+    ],
+    "expected_clause_references": [
+      "DEMO-FIRE 8.1"
+    ]
+  },
+  {
+    "question_id": "Q-007",
+    "question": "How are accessible door widths evaluated?",
+    "expected_rule_ids": [
+      "ACC-R001"
+    ],
+    "expected_clause_references": [
+      "DEMO-ACCESS 7.1"
+    ]
+  },
+  {
+    "question_id": "Q-008",
+    "question": "Which clause explains zoning setback risks?",
+    "expected_rule_ids": [
+      "ZONE-R001"
+    ],
+    "expected_clause_references": [
+      "DEMO-ZONING 7.1"
+    ]
+  }
+]

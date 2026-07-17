@@ -1,0 +1,34 @@
+{
+  "matrix_version": "jurisdiction-pack-matrix-v0.6",
+  "packs": [
+    {
+      "pack_id": "DEMO_AEC_STARTUP_PROFILE_V2",
+      "status": "demo",
+      "legal_use": "not legal certification",
+      "rule_count_target": 25,
+      "current_rule_count": 19
+    },
+    {
+      "pack_id": "LB_SCHEMATIC_RISK_ALPHA",
+      "status": "discovery",
+      "legal_use": "pilot only after expert review",
+      "rule_count_target": 40,
+      "current_rule_count": 0
+    },
+    {
+      "pack_id": "IBC_EGRESS_OCCUPANCY_LITE",
+      "status": "licensing_required",
+      "legal_use": "requires official/licensed code source",
+      "rule_count_target": 60,
+      "current_rule_count": 0
+    },
+    {
+      "pack_id": "ACCESSIBILITY_METADATA_ALPHA",
+      "status": "roadmap",
+      "legal_use": "design-risk metadata QA",
+      "rule_count_target": 35,
+      "current_rule_count": 0
+    }
+  ],
+  "principle": "Each jurisdiction pack is separated from the engine so commercial scope can expand without rewriting the platform."
+}

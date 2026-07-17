@@ -1,0 +1,16 @@
+{
+  "task": "MLP hyperparameter search (randomised, 4-fold, ROC-AUC)",
+  "n_iter": 20,
+  "best_cv_roc_auc": 0.9981,
+  "best_params": {
+    "activation": "relu",
+    "alpha": 6.4e-05,
+    "hidden_layer_sizes": [
+      128,
+      64,
+      32
+    ],
+    "learning_rate_init": 0.022124
+  },
+  "seed": 7
+}

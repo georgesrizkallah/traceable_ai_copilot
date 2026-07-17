@@ -1,0 +1,59 @@
+{
+  "project": {
+    "name": "Demo Buried Water Tank",
+    "structure_type": "water_tank",
+    "code_profile": "EN_DEMO_STRUCTURAL_PROFILE_V1",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "exposure_class": "XC4",
+    "aggregate_max_mm": 20,
+    "concrete": {"fck_mpa": 35, "fctm_mpa": 3.2},
+    "steel": {"fyk_mpa": 500}
+  },
+  "members": [
+    {
+      "id": "WALL-1",
+      "type": "wall",
+      "thickness_mm": 300,
+      "width_mm": 1000,
+      "cover_mm": 40,
+      "link_dia_mm": 10,
+      "reinforcement": {"main_bar_dia_mm": 16, "layers": 2, "bars_per_layer": 7, "bar_spacing_mm": 150},
+      "joints": [
+        {"type": "construction", "location": "wall_base", "waterstop": true,
+         "waterstop_height_above_base_mm": 100, "kicker_height_mm": 100}
+      ]
+    },
+    {
+      "id": "WALL-2",
+      "type": "wall",
+      "thickness_mm": 200,
+      "width_mm": 1000,
+      "cover_mm": 30,
+      "link_dia_mm": 10,
+      "reinforcement": {"main_bar_dia_mm": 20, "layers": 4, "bars_per_layer": 4, "bar_spacing_mm": 220},
+      "joints": [
+        {"type": "construction", "location": "wall_base", "waterstop": false, "kicker_height_mm": 0}
+      ]
+    },
+    {
+      "id": "SLAB-ROOF",
+      "type": "slab",
+      "thickness_mm": 200,
+      "width_mm": 1000,
+      "span_mm": 5000,
+      "support_condition": "simply_supported",
+      "exposure_class": "XC3",
+      "cover_mm": 30,
+      "reinforcement": {"main_bar_dia_mm": 12, "layers": 1, "bars_per_layer": 7, "bar_spacing_mm": 150}
+    },
+    {
+      "id": "BASE-SLAB",
+      "type": "base_slab",
+      "thickness_mm": 350,
+      "width_mm": 1000,
+      "cover_mm": 50,
+      "reinforcement": {"main_bar_dia_mm": 16, "layers": 2, "bars_per_layer": 7, "bar_spacing_mm": 150}
+    }
+  ]
+}

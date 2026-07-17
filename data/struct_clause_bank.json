@@ -1,0 +1,225 @@
+{
+ "_meta": {
+  "profile": "EN_DEMO_STRUCTURAL_PROFILE_V1",
+  "disclaimer": "demo_profile_not_legal_code",
+  "note": "Illustrative structural-detailing knowledge base. Code references point to the families an engineer would consult (EN 1992-1-1 'EC2', EN 1992-3 for liquid-retaining); exact clause numbers and values must be confirmed against the adopted edition and National Annex before any real use. 'good_practice' entries encode common detailing experience, not code text."
+ },
+ "clauses": [
+  {
+   "reference": "EC2 4.4.1",
+   "title": "Nominal concrete cover vs exposure class",
+   "text": "Nominal cover c_nom = c_min + Delta_c_dev. The minimum cover c_min is the greater of the bond requirement (bar diameter) and the durability requirement for the exposure class. More aggressive exposure (carbonation XC, chlorides XD/XS) requires greater cover to protect reinforcement.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-1-1 sec. 4.4.1"
+  },
+  {
+   "reference": "EC2 8.2",
+   "title": "Minimum clear spacing between parallel bars",
+   "text": "The clear horizontal and vertical distance between individual parallel bars should be at least the greatest of the bar diameter, the maximum aggregate size plus a margin, and a fixed minimum, so that concrete can be placed and compacted around the reinforcement.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-1-1 sec. 8.2"
+  },
+  {
+   "reference": "EC2 8.2 / detailing",
+   "title": "Reinforcement layers that physically fit the section",
+   "text": "The number of reinforcement layers that can be placed in a member is limited by the available depth between cover faces, the bar diameter, and the minimum clear vertical spacing between layers. Specifying more layers than physically fit (allowing for cover, links and spacing) is not buildable.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-1-1 sec. 8.2 (spacing) with section geometry"
+  },
+  {
+   "reference": "EC2 9.2/9.3/9.6",
+   "title": "Minimum and maximum reinforcement areas",
+   "text": "Members require a minimum reinforcement area to avoid brittle failure on cracking and to control cracking, and an upper limit (a fraction of the gross concrete area) above which the section becomes congested and the concrete cannot be cast properly.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-1-1 sec. 9.2.1.1 / 9.3.1.1 / 9.6"
+  },
+  {
+   "reference": "EC2 7.4.2",
+   "title": "Span-to-effective-depth ratio (deflection control)",
+   "text": "Deflection may be assumed acceptable without explicit calculation if the span-to-effective-depth ratio stays below a limit that depends on the structural system (simply supported, continuous, cantilever). A slab or beam thinner than this implies a deflection check is needed.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-1-1 sec. 7.4.2"
+  },
+  {
+   "reference": "EC2 9.3.1.1",
+   "title": "Maximum bar spacing for crack control (general)",
+   "text": "To control cracking and distribute reinforcement, the centre-to-centre spacing of principal bars should not exceed a multiple of the member thickness, capped at an absolute maximum.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-1-1 sec. 9.3.1.1"
+  },
+  {
+   "reference": "EC2-3 7.3 (WR)",
+   "title": "Tight bar spacing for liquid-retaining crack control",
+   "text": "Liquid-retaining structures are designed to a stricter crack-width limit, which in practice requires closer bar spacing and more distributed reinforcement than ordinary members so that flexural and restraint cracks stay below the watertightness limit.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1992-3 sec. 7.3 (crack control for liquid-retaining)"
+  },
+  {
+   "reference": "PRACTICE-WS-1",
+   "title": "Waterstop at wall-to-base construction joint",
+   "text": "In water-retaining structures (tanks, manholes), the horizontal construction joint between the base slab and the wall is a primary leakage path and is detailed with a waterstop. The joint is typically formed on a short kicker so the waterstop sits a small distance above the top of the base slab, giving it cover and keeping it clear of the slab reinforcement while remaining within the wall.",
+   "source_type": "engineering_good_practice",
+   "basis": "good_practice",
+   "code_family": "Detailing practice (e.g. CIRIA / water-industry standard details); confirm against project spec"
+  },
+  {
+   "reference": "PRACTICE-WS-2",
+   "title": "Minimum wall thickness for water-retaining walls",
+   "text": "Water-retaining walls are rarely thinner than about a quarter-metre in practice: the section must accommodate two reinforcement layers, adequate cover to both faces, a waterstop and kicker at joints, and enough concrete to control thermal/restraint cracking. Very thin retaining walls are difficult to make watertight.",
+   "source_type": "engineering_good_practice",
+   "basis": "good_practice",
+   "code_family": "Detailing experience; confirm against design and durability requirements"
+  },
+  {
+   "reference": "PRACTICE-CJ-1",
+   "title": "Kicker / construction-joint height above base slab",
+   "text": "Construction joints in walls are commonly cast on a kicker of roughly 75-150 mm so the wall shutter can be located and the joint kept clear of standing water and slab steel. A joint placed flush with the slab or unusually high above it is a detailing flag worth checking.",
+   "source_type": "engineering_good_practice",
+   "basis": "good_practice",
+   "code_family": "Detailing experience; confirm against project standard details"
+  },
+  {
+   "reference": "ACI 318-19 20.5.1.3",
+   "title": "Specified concrete cover (corrosion protection)",
+   "text": "Specified cover protects reinforcement against corrosion and fire. For cast-in-place non-prestressed concrete the required cover increases with environmental exposure and with bar size; members cast against and permanently in contact with ground require the greatest cover. Insufficient cover is the most common durability defect.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 sec. 20.5.1.3 (US concrete; confirm against adopted edition)"
+  },
+  {
+   "reference": "ACI 318-19 9.3.1.1",
+   "title": "Minimum beam depth for deflection control",
+   "text": "Unless deflections are computed, the overall depth of non-prestressed beams must not be less than the limits of Table 9.3.1.1, expressed as a fraction of span (for example span/16 for simply supported, span/21 for continuous). Shallow members risk excessive deflection and cracking of finishes.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 Table 9.3.1.1 (deflection control)"
+  },
+  {
+   "reference": "ACI 318-19 7.3.1.1",
+   "title": "Minimum one-way slab thickness",
+   "text": "For non-prestressed one-way slabs not supporting partitions likely to be damaged by deflection, the minimum thickness follows Table 7.3.1.1 as a fraction of span. Thinner slabs require explicit deflection calculation.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 Table 7.3.1.1"
+  },
+  {
+   "reference": "ACI 318-19 22.2.2.4.1",
+   "title": "Equivalent rectangular stress block (flexural strength)",
+   "text": "Nominal flexural strength is computed from an equivalent rectangular concrete stress distribution of 0.85 f'c over a depth a = beta1 c, with beta1 decreasing from 0.85 as f'c increases above 4000 psi. The reduction factor for flexure is then applied to obtain design strength.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 sec. 22.2.2.4.1 (analogue of EC2 3.1.7 rectangular block)"
+  },
+  {
+   "reference": "ACI 318-19 21.2.1",
+   "title": "Strength reduction factors (phi)",
+   "text": "Design strength equals nominal strength multiplied by a strength-reduction factor phi: 0.90 for tension-controlled flexure, 0.75 for shear and torsion, and lower values for compression-controlled sections. phi accounts for material and construction variability and the consequence of the failure mode.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 sec. 21.2.1 (analogue of EC2 partial factors)"
+  },
+  {
+   "reference": "ACI 318-19 25.2.1",
+   "title": "Minimum clear spacing of parallel bars",
+   "text": "The minimum clear spacing between parallel bars in a horizontal layer must be at least the greater of one bar diameter, 25 mm (1 in.), and 4/3 times the nominal maximum aggregate size, so that concrete can be placed and consolidated around the reinforcement.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 sec. 25.2.1"
+  },
+  {
+   "reference": "ACI 318-19 11.3.1.1",
+   "title": "Minimum wall thickness",
+   "text": "The thickness of bearing walls designed by the simplified method must not be less than 1/25 of the supported height or length, whichever is shorter, and not less than 100 mm (4 in.), to ensure stability and constructability.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "ACI 318-19 sec. 11.3.1.1"
+  },
+  {
+   "reference": "EN 1997-1 6.5.2 / Annex D",
+   "title": "Bearing resistance of spread foundations",
+   "text": "The design bearing resistance of a spread foundation must not be less than the design bearing pressure. For drained conditions the resistance follows the general expression with bearing capacity factors Nq = e^(pi tan phi) tan^2(45+phi/2), Nc = (Nq-1) cot phi and N-gamma = 2(Nq-1) tan phi, together with shape factors for a rectangular base. A utilisation above unity is a bearing failure state.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1997-1 (Eurocode 7) sec. 6.5.2 with Annex D factors"
+  },
+  {
+   "reference": "EN 1997-1 6.5.3",
+   "title": "Sliding resistance of spread foundations",
+   "text": "Where loading is not normal to the base, the foundation must be verified against sliding: the design horizontal action must not exceed the design sliding resistance, taken for drained conditions from the effective vertical load and the design friction angle at the interface (cast-in-place concrete may adopt the critical-state angle).",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1997-1 (Eurocode 7) sec. 6.5.3"
+  },
+  {
+   "reference": "EN 1997-1 6.6.2",
+   "title": "Settlement of spread foundations (serviceability)",
+   "text": "Foundation settlement must be evaluated and remain within limits that protect the serviceability of the supported structure. Immediate settlement of a footing on an elastic stratum may be estimated as s = q B (1 - nu^2) I / E with an influence factor depending on footing shape; total settlements of about 25 mm are a common serviceability guide for isolated footings.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1997-1 (Eurocode 7) sec. 6.6.2; Terzaghi (1943) basis"
+  },
+  {
+   "reference": "EN 1993-1-1 5.5 / Table 5.2",
+   "title": "Cross-section classification",
+   "text": "Cross-sections are classified 1 to 4 by the width-to-thickness ratios of their compression parts, with limits scaled by epsilon = sqrt(235/fy): an internal web in bending is class 1 up to c/t = 72 epsilon, and an outstand flange up to 9 epsilon. Plastic section properties may only be used for class 1 and 2 sections.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-1 (Eurocode 3) sec. 5.5"
+  },
+  {
+   "reference": "EN 1993-1-1 6.2.5",
+   "title": "Bending resistance of steel sections",
+   "text": "The design bending resistance of a class 1 or 2 section is the plastic resistance Mc,Rd = Wpl fy / gamma_M0. The design moment must not exceed it.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-1 sec. 6.2.5"
+  },
+  {
+   "reference": "EN 1993-1-1 6.2.6",
+   "title": "Shear resistance of steel sections",
+   "text": "The plastic shear resistance is Vpl,Rd = Av (fy / sqrt(3)) / gamma_M0, with the shear area of a rolled I-section taken as A - 2 b tf + (tw + 2r) tf for load parallel to the web.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-1 sec. 6.2.6"
+  },
+  {
+   "reference": "EN 1993-1-1 6.3.1",
+   "title": "Flexural buckling of compression members",
+   "text": "A compression member is verified against flexural buckling with Ncr = pi^2 E I / Lcr^2, non-dimensional slenderness lambda = sqrt(A fy / Ncr), a buckling curve selected by section geometry and axis, reduction factor chi, and Nb,Rd = chi A fy / gamma_M1.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-1 sec. 6.3.1"
+  },
+  {
+   "reference": "EN 1993-1-1 6.3.2.2",
+   "title": "Lateral-torsional buckling of unrestrained beams (general method)",
+   "text": "A beam not restrained against lateral-torsional buckling is verified with the elastic critical moment Mcr = C1 (pi^2 E Iz / L^2) sqrt(Iw/Iz + L^2 G It / (pi^2 E Iz)) for a doubly symmetric section with fork supports, non-dimensional slenderness lambda_LT = sqrt(Wy fy / Mcr), an imperfection factor from the buckling-curve selection of Table 6.4 (rolled I-sections: h/b <= 2 curve a, otherwise curve b), reduction factor chi_LT, and Mb,Rd = chi_LT Wy fy / gamma_M1. If lambda_LT <= 0.2 lateral-torsional buckling effects may be ignored. C1 = 1.0 (uniform moment) is the lower bound for any moment gradient.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-1 sec. 6.3.2.2"
+  },
+  {
+   "reference": "EN 1993-1-8 Table 3.4",
+   "title": "Bolt shear resistance",
+   "text": "The shear resistance of a bolt per shear plane is Fv,Rd = alpha_v fub As / gamma_M2, with alpha_v = 0.6 for grades 4.6, 5.6 and 8.8 (threads in the shear plane). An M20 grade 8.8 bolt in single shear gives 94.1 kN.",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-8 (joints) Table 3.4"
+  },
+  {
+   "reference": "EN 1993-1-8 4.5.3.3",
+   "title": "Fillet weld resistance (simplified method)",
+   "text": "By the simplified method, a fillet weld resists Fw,Rd = a l fu / (sqrt(3) beta_w gamma_M2) independent of load direction, with the correlation factor beta_w depending on the steel grade (0.9 for S355).",
+   "source_type": "demo_profile_not_legal_code",
+   "basis": "code",
+   "code_family": "EN 1993-1-8 sec. 4.5.3.3"
+  }
+ ]
+}

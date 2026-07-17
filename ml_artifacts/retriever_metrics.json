@@ -1,0 +1,65 @@
+{
+  "task": "clause retrieval (learning-to-rank)",
+  "n_clauses": 54,
+  "n_queries": 180,
+  "n_train_queries": 108,
+  "n_test_queries": 72,
+  "overall": {
+    "bm25": {
+      "recall@1": 0.8333,
+      "recall@3": 0.9861,
+      "mrr": 0.9086
+    },
+    "tfidf": {
+      "recall@1": 0.875,
+      "recall@3": 0.9861,
+      "mrr": 0.9317
+    },
+    "learned": {
+      "recall@1": 0.8333,
+      "recall@3": 0.9861,
+      "mrr": 0.9086
+    }
+  },
+  "lexical_queries": {
+    "bm25": {
+      "recall@1": 0.8596,
+      "recall@3": 0.9825,
+      "mrr": 0.9225
+    },
+    "tfidf": {
+      "recall@1": 0.8596,
+      "recall@3": 0.9825,
+      "mrr": 0.9254
+    },
+    "learned": {
+      "recall@1": 0.8596,
+      "recall@3": 0.9825,
+      "mrr": 0.9225
+    }
+  },
+  "hard_paraphrased_queries": {
+    "bm25": {
+      "recall@1": 0.7333,
+      "recall@3": 1.0,
+      "mrr": 0.8556
+    },
+    "tfidf": {
+      "recall@1": 0.9333,
+      "recall@3": 1.0,
+      "mrr": 0.9556
+    },
+    "learned": {
+      "recall@1": 0.7333,
+      "recall@3": 1.0,
+      "mrr": 0.8556
+    }
+  },
+  "feature_weights": {
+    "tfidf_cosine": 2.4756,
+    "bm25": 8.4417,
+    "token_overlap": -0.0518,
+    "ref_token_match": -0.168
+  },
+  "seed": 7
+}

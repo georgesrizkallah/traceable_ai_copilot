@@ -1,0 +1,78 @@
+{
+  "project": {
+    "building_type": "community",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 40.0,
+    "exit_separation_m": 24.0,
+    "name": "Case 08 - Accessibility and Fire Metadata"
+  },
+  "rooms": [
+    {
+      "id": "A801",
+      "name": "Assembly Room",
+      "use": "assembly",
+      "area_m2": 90.0,
+      "width_m": 8.0,
+      "doors": [
+        "D801"
+      ],
+      "fire_rating_min": null
+    }
+  ],
+  "doors": [
+    {
+      "id": "D801",
+      "width_m": 0.78,
+      "connects": [
+        "A801",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-EXIT",
+      "width_m": 1.2,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 1.3,
+      "dead_end_length_m": 2.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "A801",
+      "to": "CORR-1",
+      "distance_m": 7.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 10.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 120,
+      "serves": [
+        "CORR-1"
+      ]
+    }
+  ],
+  "occupant_load": 40,
+  "setbacks": {
+    "front_m": 4.0
+  }
+}

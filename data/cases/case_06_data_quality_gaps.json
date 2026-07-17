@@ -1,0 +1,20 @@
+{
+  "project": {
+    "name": "Case 06 - Data Quality Gaps",
+    "building_type": "office",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2"
+  },
+  "rooms": [
+    {
+      "id": "R601",
+      "name": "Unclassified Space",
+      "area_m2": null,
+      "width_m": null,
+      "doors": []
+    }
+  ],
+  "doors": [],
+  "corridors": [],
+  "exits": [],
+  "setbacks": {}
+}

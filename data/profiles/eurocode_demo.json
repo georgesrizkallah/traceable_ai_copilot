@@ -1,0 +1,25 @@
+{
+  "profile_id": "eurocode_demo",
+  "jurisdiction": "EU / Eurocodes EN 1990-1992 (demonstration)",
+  "description": "Demonstration overlay reflecting European practice under the Eurocodes: EN 1990 (basis of design), EN 1991 (actions/loads), EN 1992 (concrete, 'EC2'), with National Annex parameters where applicable. Structural capacity is computed with EC2 mechanics. Values are illustrative, not adopted code.",
+  "disclaimer": "demo_profile_not_legal_code",
+  "code_families": [
+    "EN 1990",
+    "EN 1991",
+    "EN 1992-1-1",
+    "EN 1993-1-1",
+    "EN 1992-3",
+    "EN 1997-1"
+  ],
+  "overrides": {
+    "discipline_rules": {
+      "ACC-DOOR-WIDTH": {
+        "min_clear_m": 0.8
+      },
+      "ACC-ROUTE-WIDTH": {
+        "min_width_m": 1.2
+      }
+    },
+    "struct_rules": {}
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "project": {
+    "building_type": "office",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 60.0,
+    "exit_separation_m": 10.0,
+    "name": "Case 03 - Egress Risk"
+  },
+  "rooms": [
+    {
+      "id": "R301",
+      "name": "Large Classroom",
+      "use": "classroom",
+      "area_m2": 140.0,
+      "width_m": 8.0,
+      "length_m": 17.5,
+      "doors": [
+        "D301"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D301",
+      "width_m": 0.9,
+      "connects": [
+        "R301",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-EXIT",
+      "width_m": 1.0,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 0.95,
+      "dead_end_length_m": 9.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "R301",
+      "to": "CORR-1",
+      "distance_m": 18.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 25.0
+    }
+  ],
+  "egress_paths": [
+    {
+      "from": "R301",
+      "to_exit": "EXIT-A",
+      "distance_m": 43.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 45,
+      "serves": [
+        "CORR-1"
+      ]
+    }
+  ],
+  "setbacks": {
+    "front_m": 4.0
+  }
+}

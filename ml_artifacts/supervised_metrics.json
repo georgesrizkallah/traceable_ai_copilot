@@ -1,0 +1,119 @@
+{
+  "task": "binary failure prediction (member fails >=1 detailing check)",
+  "n_samples": 800,
+  "n_features": 25,
+  "seed": 7,
+  "class_balance": {
+    "fail": 355,
+    "pass": 445
+  },
+  "mlp": {
+    "accuracy": 0.815,
+    "precision": 0.7766,
+    "recall": 0.8202,
+    "f1": 0.7978,
+    "roc_auc": 0.9248
+  },
+  "logistic_baseline": {
+    "accuracy": 0.885,
+    "precision": 0.8837,
+    "recall": 0.8539,
+    "f1": 0.8686,
+    "roc_auc": 0.9441
+  },
+  "mlp_confusion_matrix": [
+    [
+      90,
+      21
+    ],
+    [
+      16,
+      73
+    ]
+  ],
+  "discipline_multiclass": {
+    "accuracy": 0.9703,
+    "macro_f1": 0.9129,
+    "classes": [
+      "structural",
+      "water_retaining"
+    ],
+    "report": {
+      "structural": {
+        "precision": 0.989010989010989,
+        "recall": 0.9782608695652174,
+        "f1-score": 0.9836065573770492,
+        "support": 92.0
+      },
+      "water_retaining": {
+        "precision": 0.8,
+        "recall": 0.8888888888888888,
+        "f1-score": 0.8421052631578947,
+        "support": 9.0
+      },
+      "accuracy": 0.9702970297029703,
+      "macro avg": {
+        "precision": 0.8945054945054945,
+        "recall": 0.9335748792270531,
+        "f1-score": 0.9128559102674719,
+        "support": 101.0
+      },
+      "weighted avg": {
+        "precision": 0.9721684256337723,
+        "recall": 0.9702970297029703,
+        "f1-score": 0.9709975311595007,
+        "support": 101.0
+      }
+    }
+  },
+  "cross_validation": {
+    "folds": 5,
+    "roc_auc_mean": 0.9044,
+    "roc_auc_std": 0.0139,
+    "f1_mean": 0.8175,
+    "f1_std": 0.0227
+  },
+  "top_features": [
+    {
+      "feature": "cover_mm",
+      "importance": 0.15025,
+      "std": 0.02
+    },
+    {
+      "feature": "layers",
+      "importance": 0.02049,
+      "std": 0.00582
+    },
+    {
+      "feature": "exposure_severity",
+      "importance": 0.02002,
+      "std": 0.00535
+    },
+    {
+      "feature": "main_bar_dia_mm",
+      "importance": 0.01642,
+      "std": 0.00803
+    },
+    {
+      "feature": "has_base_joint",
+      "importance": 0.01488,
+      "std": 0.00533
+    },
+    {
+      "feature": "clear_bar_spacing_mm",
+      "importance": 0.00682,
+      "std": 0.00208
+    },
+    {
+      "feature": "waterstop_height_mm",
+      "importance": 0.00559,
+      "std": 0.00757
+    },
+    {
+      "feature": "link_dia_mm",
+      "importance": 0.00396,
+      "std": 0.0053
+    }
+  ],
+  "learning_curve": null
+}

@@ -1,0 +1,27 @@
+{
+  "product_name": "CodeTrace AI",
+  "rulepack_id": "demo_schematic_aec_risk_pack",
+  "version": "0.3.0-scaleup",
+  "status": "demo_not_legal_advice",
+  "target_stage": "schematic_design",
+  "supported_inputs": [
+    "structured JSON",
+    "IFC metadata extraction when IfcOpenShell is installed"
+  ],
+  "supported_review_categories": [
+    "data quality",
+    "dimensions",
+    "egress",
+    "accessibility metadata",
+    "fire metadata",
+    "zoning placeholder"
+  ],
+  "commercialization_note": "Replace demo thresholds with licensed/official jurisdiction-specific rule packs before paid compliance use.",
+  "audit_features": [
+    "evidence hashes",
+    "review manifest",
+    "rulepack validation",
+    "SARIF-like export",
+    "IDS-like export"
+  ]
+}

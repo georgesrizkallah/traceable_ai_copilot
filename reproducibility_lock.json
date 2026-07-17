@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-07-12T16:40:03Z",
+  "engine_version": "codetrace-ai/1.0.0",
+  "git_commit": "n/a",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.5-x86_64-with-glibc2.39",
+  "package_versions": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "reportlab": "4.4.10",
+    "ezdxf": "1.4.4"
+  },
+  "seeds": {
+    "ml_global": 7,
+    "building": 11,
+    "regression": 13,
+    "benchmark": 0,
+    "rl": 7
+  },
+  "deterministic_artifact_hashes": {
+    "evaluation/scorecard.json": "93fb69dc1f18ea320f6a683fd8f064b7698aa64f5df69ebd792adbedab5b3181",
+    "evaluation/benchmark_report.json": "a5f4abf5b7ff474462128eba24263c803e1f0679365fe9dbbb21cea707f781d6",
+    "evaluation/faithfulness_report.json": "ca431243d7c0b5e12c79b0983701111b94ac02eed220936698d837b7221d2871",
+    "data/benchmark_expected.json": "0a30489934f20910b5eb3f2cba00e8fab6da34fc9099d39c5e64410137a4e8fa",
+    "data/benchmark_expected_expanded.json": "27e1b2f1f3dc4122b51d1e6b7c75731add79145f608c3411df32796573e15615",
+    "data/benchmark_meta.json": "4c3d531a0454a9ad9b5c2029021790966018e0849dd5b67146916dbb160aeadd"
+  },
+  "reference_artifact_hashes": {
+    "ml_artifacts/ml_metrics.json": "5545fa0be3faca2728dfbf74aedf868a03132fe931678cb06c4ce27cf78996fc",
+    "ml_artifacts/diagnostics.json": "75ab9fc55833013caa6e08e9bba0fba0312337cb14521ffcb2761210c60549b5"
+  },
+  "full_ml_retrained": false
+}

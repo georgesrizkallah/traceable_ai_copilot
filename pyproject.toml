@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codetrace-ai-prototype"
+version = "0.12.0"
+description = "Traceable AI-assisted AEC design-risk review platform prototype with contract-first code architecture, persistence, SDK generation, and invariant fuzzing"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "CodeTrace AI Prototype Team"}]
+dependencies = [
+    # deterministic core: ingestion + reports
+    "ezdxf>=1.1.0",
+    "pdfplumber>=0.11.0",
+    "reportlab>=4.0.0",
+    "Pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit", "pandas"]
+api = ["fastapi", "uvicorn"]
+ifc = ["ifcopenshell"]
+ml = ["scikit-learn>=1.4.0", "numpy>=1.26.0", "matplotlib>=3.8.0", "joblib>=1.3.0"]
+docs = ["python-docx", "pdf2image>=1.17.0"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

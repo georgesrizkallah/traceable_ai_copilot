@@ -1,0 +1,18 @@
+[
+  {
+    "account_id": "PILOT-AUB-001",
+    "segment": "architecture_studio",
+    "region": "Lebanon / MENA",
+    "seat_count": 8,
+    "target_rulepack": "demo-not-legal / office + education schematic review",
+    "pilot_goal": "Reduce repetitive early-stage QA review and produce audit-ready issue logs."
+  },
+  {
+    "account_id": "PILOT-MEP-002",
+    "segment": "engineering_consultancy",
+    "region": "MENA",
+    "seat_count": 15,
+    "target_rulepack": "egress + fire metadata pre-check",
+    "pilot_goal": "Test model-quality gates before multidisciplinary coordination."
+  }
+]

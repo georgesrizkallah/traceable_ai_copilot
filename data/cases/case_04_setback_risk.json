@@ -1,0 +1,83 @@
+{
+  "project": {
+    "building_type": "office",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 40.0,
+    "exit_separation_m": 24.0,
+    "name": "Case 04 - Setback Risk"
+  },
+  "rooms": [
+    {
+      "id": "R401",
+      "name": "Office",
+      "use": "office",
+      "area_m2": 20.0,
+      "width_m": 3.5,
+      "doors": [
+        "D401"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D401",
+      "width_m": 0.9,
+      "connects": [
+        "R401",
+        "CORR-1"
+      ],
+      "is_egress": true
+    },
+    {
+      "id": "D-EXIT",
+      "width_m": 1.0,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 1.2,
+      "dead_end_length_m": 2.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "R401",
+      "to": "CORR-1",
+      "distance_m": 4.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 7.0
+    }
+  ],
+  "egress_paths": [
+    {
+      "from": "R401",
+      "to_exit": "EXIT-A",
+      "distance_m": 11.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 40,
+      "serves": [
+        "CORR-1"
+      ]
+    }
+  ],
+  "occupant_load": 3,
+  "setbacks": {
+    "front_m": 1.8,
+    "side_m": 2.0
+  }
+}

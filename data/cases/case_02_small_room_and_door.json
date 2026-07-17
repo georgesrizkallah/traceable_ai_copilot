@@ -1,0 +1,84 @@
+{
+  "project": {
+    "building_type": "office",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 40.0,
+    "exit_separation_m": 24.0,
+    "name": "Case 02 - Small Room and Door"
+  },
+  "rooms": [
+    {
+      "id": "R201",
+      "name": "Tiny Office",
+      "use": "office",
+      "area_m2": 6.8,
+      "width_m": 2.0,
+      "length_m": 3.4,
+      "doors": [
+        "D201"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D201",
+      "width_m": 0.72,
+      "connects": [
+        "R201",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-EXIT",
+      "width_m": 1.0,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 1.2,
+      "dead_end_length_m": 1.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "R201",
+      "to": "CORR-1",
+      "distance_m": 5.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 6.0
+    }
+  ],
+  "egress_paths": [
+    {
+      "from": "R201",
+      "to_exit": "EXIT-A",
+      "distance_m": 11.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 40,
+      "serves": [
+        "CORR-1"
+      ]
+    }
+  ],
+  "occupant_load": 2,
+  "setbacks": {
+    "front_m": 4.0
+  }
+}

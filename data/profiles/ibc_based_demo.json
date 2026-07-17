@@ -1,0 +1,20 @@
+{
+  "profile_id": "ibc_based_demo",
+  "jurisdiction": "US / IBC-flavoured (demonstration)",
+  "description": "Demonstration overlay loosely reflecting US model-code conventions (IBC/ADA/ASHRAE/IPC). Values are illustrative, not adopted code.",
+  "disclaimer": "demo_profile_not_legal_code",
+  "code_families": ["IBC", "ADA", "ASHRAE 62.1", "ASHRAE 90.1", "IPC", "NFPA"],
+  "overrides": {
+    "discipline_rules": {
+      "FIRE-SPRINKLER-REQ": {"area_threshold_m2": 1115, "storey_threshold": 3},
+      "FIRE-EXTINGUISHER-COVERAGE": {"coverage_area_m2_per_unit": 280},
+      "ACC-ROUTE-WIDTH": {"min_width_m": 1.118},
+      "ACC-RAMP-SLOPE": {"max_slope": 0.0833},
+      "ACC-DOOR-WIDTH": {"min_clear_m": 0.815},
+      "PLUMB-FIXTURE-COUNT": {"occupants_per_wc": 40},
+      "MEP-VENTILATION-RATE": {"rate_l_s_per_m2_by_use": {"office": 0.9, "classroom": 1.4, "assembly": 2.5, "retail": 0.9, "default": 0.9}},
+      "ENV-LPD": {"max_w_per_m2_by_use": {"office": 8.5, "classroom": 9.5, "retail": 13, "assembly": 11, "default": 11}}
+    },
+    "struct_rules": {}
+  }
+}

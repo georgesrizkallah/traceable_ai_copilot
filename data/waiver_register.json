@@ -1,0 +1,32 @@
+[
+  {
+    "waiver_id": "W-001",
+    "case": "case_10_mixed_use_high_risk.json",
+    "rule_id": "SITE-R001",
+    "element_id": "front_m",
+    "decision": "accepted_risk",
+    "owner": "Project architect",
+    "reason": "Existing urban lot constraint; to be reviewed with planning consultant before submission.",
+    "expires_on": "2026-09-30"
+  },
+  {
+    "waiver_id": "W-002",
+    "case": "case_10_mixed_use_high_risk.json",
+    "rule_id": "FIRE-R001",
+    "element_id": "K1",
+    "decision": "requires_recheck",
+    "owner": "Fire/life-safety consultant",
+    "reason": "Fire separation strategy pending mechanical/kitchen layout coordination.",
+    "expires_on": "2026-07-30"
+  },
+  {
+    "waiver_id": "W-003",
+    "case": "*",
+    "rule_id": "DATA-R003",
+    "element_id": "*",
+    "decision": "waived",
+    "owner": "BIM manager",
+    "reason": "Unknown room-use warnings accepted during concept-stage import; must be resolved before DD milestone.",
+    "expires_on": "2026-08-15"
+  }
+]

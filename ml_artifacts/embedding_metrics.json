@@ -1,0 +1,9 @@
+{
+  "task": "design-space embedding (PCA + t-SNE)",
+  "n_samples": 2500,
+  "pca_explained_variance_ratio": [
+    0.2105,
+    0.1055
+  ],
+  "seed": 7
+}

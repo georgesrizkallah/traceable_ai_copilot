@@ -1,0 +1,35 @@
+{
+  "task": "review-triage ordering (REINFORCE policy gradient)",
+  "episodes": 800,
+  "gamma": 0.7,
+  "seed": 7,
+  "final_learned_norm_return": 0.9907,
+  "random_norm_return": 0.7447,
+  "oracle_norm_return": 1.0,
+  "learning_curve": [
+    {
+      "episode": 200,
+      "norm_return": 0.7836
+    },
+    {
+      "episode": 400,
+      "norm_return": 0.8546
+    },
+    {
+      "episode": 600,
+      "norm_return": 0.8898
+    },
+    {
+      "episode": 800,
+      "norm_return": 0.9088
+    }
+  ],
+  "policy_weights": {
+    "risk": 1.4842,
+    "priority": -0.1307,
+    "is_fail": 1.9242,
+    "is_warning": -0.3333,
+    "is_water_retaining": -0.0008,
+    "is_structural": -0.0237
+  }
+}

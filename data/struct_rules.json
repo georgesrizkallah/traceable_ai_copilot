@@ -1,0 +1,137 @@
+{
+  "_meta": {
+    "profile": "EN_DEMO_STRUCTURAL_PROFILE_V1",
+    "disclaimer": "demo_profile_not_legal_code",
+    "units": "millimetres / MPa unless stated",
+    "note": "Thresholds are illustrative defaults an engineer would sanity-check against the adopted code edition, National Annex, and project specification. 'basis' separates code-derived checks from experience-based good practice."
+  },
+  "rules": [
+    {
+      "id": "ST-COVER-EXPOSURE",
+      "name": "Concrete cover adequate for exposure class",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 4.4.1",
+      "severity_on_fail": "fail",
+      "priority": "P1",
+      "risk_weight": 90,
+      "params": {
+        "cmin_dur": {"X0": 10, "XC1": 15, "XC2": 25, "XC3": 25, "XC4": 30,
+                      "XD1": 35, "XS1": 35, "XD2": 40, "XS2": 40, "XD3": 45, "XS3": 45},
+        "delta_cdev_mm": 10,
+        "cmin_abs_mm": 10
+      }
+    },
+    {
+      "id": "ST-BAR-SPACING-MIN",
+      "name": "Minimum clear spacing between bars (buildability)",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 8.2",
+      "severity_on_fail": "fail",
+      "priority": "P2",
+      "risk_weight": 70,
+      "params": {"min_abs_mm": 20, "aggregate_offset_mm": 5}
+    },
+    {
+      "id": "ST-LAYERS-FIT",
+      "name": "Reinforcement layers physically fit the section",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 8.2 / detailing",
+      "severity_on_fail": "fail",
+      "priority": "P1",
+      "risk_weight": 85,
+      "params": {"min_vclear_abs_mm": 20, "aggregate_offset_mm": 5, "assume_links_both_faces": true}
+    },
+    {
+      "id": "ST-RHO-MIN",
+      "name": "Minimum reinforcement ratio",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 9.2/9.3/9.6",
+      "severity_on_fail": "fail",
+      "priority": "P1",
+      "risk_weight": 88,
+      "params": {"k_fctm": 0.26, "floor_ratio": 0.0013, "wall_vertical_min_ratio": 0.002}
+    },
+    {
+      "id": "ST-RHO-MAX",
+      "name": "Maximum reinforcement ratio (congestion)",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 9.2/9.3/9.6",
+      "severity_on_fail": "warning",
+      "priority": "P2",
+      "risk_weight": 55,
+      "params": {"max_ratio_of_Ac": 0.04}
+    },
+    {
+      "id": "ST-SPAN-DEPTH",
+      "name": "Span-to-depth ratio within deflection limit",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 7.4.2",
+      "severity_on_fail": "warning",
+      "priority": "P2",
+      "risk_weight": 60,
+      "params": {"limit": {"simply_supported": 20, "end_span": 26, "interior": 30,
+                            "cantilever": 8, "default": 20}}
+    },
+    {
+      "id": "ST-BAR-SPACING-MAX",
+      "name": "Maximum bar spacing for crack control (general)",
+      "discipline": "structural",
+      "basis": "code",
+      "clause_reference": "EC2 9.3.1.1",
+      "severity_on_fail": "warning",
+      "priority": "P3",
+      "risk_weight": 40,
+      "params": {"thickness_multiple": 3.0, "abs_cap_mm": 400}
+    },
+    {
+      "id": "WR-BAR-SPACING-MAX",
+      "name": "Tight bar spacing for liquid-retaining crack control",
+      "discipline": "water_retaining",
+      "basis": "code",
+      "clause_reference": "EC2-3 7.3 (WR)",
+      "severity_on_fail": "warning",
+      "priority": "P2",
+      "risk_weight": 65,
+      "params": {"max_spacing_mm": 200}
+    },
+    {
+      "id": "WR-WATERSTOP-BASE-JOINT",
+      "name": "Waterstop at wall-to-base construction joint",
+      "discipline": "water_retaining",
+      "basis": "good_practice",
+      "clause_reference": "PRACTICE-WS-1",
+      "severity_on_fail": "fail",
+      "priority": "P1",
+      "risk_weight": 92,
+      "params": {"height_min_mm": 75, "height_max_mm": 150, "typical_mm": 100}
+    },
+    {
+      "id": "WR-WALL-MIN-THK",
+      "name": "Minimum wall thickness for water-retaining walls",
+      "discipline": "water_retaining",
+      "basis": "good_practice",
+      "clause_reference": "PRACTICE-WS-2",
+      "severity_on_fail": "warning",
+      "priority": "P2",
+      "risk_weight": 58,
+      "params": {"min_thickness_mm": 250}
+    },
+    {
+      "id": "WR-KICKER-HEIGHT",
+      "name": "Construction-joint kicker height in band",
+      "discipline": "water_retaining",
+      "basis": "good_practice",
+      "clause_reference": "PRACTICE-CJ-1",
+      "severity_on_fail": "info",
+      "priority": "P4",
+      "risk_weight": 20,
+      "params": {"height_min_mm": 75, "height_max_mm": 150}
+    }
+  ]
+}

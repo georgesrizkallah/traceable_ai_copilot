@@ -1,0 +1,37 @@
+[
+  {
+    "finding_id": "F-CASE10-001",
+    "rule_id": "EGRESS-R004",
+    "decision": "confirmed",
+    "reviewer_role": "architect",
+    "note": "Travel distance should be redesigned before next schematic iteration."
+  },
+  {
+    "finding_id": "F-CASE10-002",
+    "rule_id": "FIRE-R001",
+    "decision": "confirmed",
+    "reviewer_role": "fire_consultant",
+    "note": "Fire-rating metadata needs verified code consultant input."
+  },
+  {
+    "finding_id": "F-CASE02-001",
+    "rule_id": "ROOM-R001",
+    "decision": "resolved",
+    "reviewer_role": "architect",
+    "note": "Room size was increased in design revision."
+  },
+  {
+    "finding_id": "F-CASE06-001",
+    "rule_id": "DATA-R002",
+    "decision": "needs_more_information",
+    "reviewer_role": "bim_manager",
+    "note": "Model export needs room schedules and door references."
+  },
+  {
+    "finding_id": "F-CASE04-001",
+    "rule_id": "SITE-R001",
+    "decision": "waived",
+    "reviewer_role": "project_manager",
+    "note": "Demo waiver only: real project would require official zoning confirmation."
+  }
+]

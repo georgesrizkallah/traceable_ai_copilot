@@ -1,0 +1,64 @@
+{
+  "project": {
+    "name": "Floorplan Demo - Small Office Floor",
+    "building_type": "office",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic"
+  },
+  "units": "m",
+  "rooms": [
+    {
+      "id": "R1",
+      "name": "Open Office",
+      "use": "office",
+      "polygon": [[0, 0], [6, 0], [6, 5], [0, 5]]
+    },
+    {
+      "id": "R2",
+      "name": "Narrow Store",
+      "use": "office",
+      "polygon": [[6, 0], [8, 0], [8, 5], [6, 5]]
+    },
+    {
+      "id": "C1",
+      "name": "Corridor",
+      "use": "corridor",
+      "polygon": [[0, 5], [8, 5], [8, 6.4], [0, 6.4]]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D1",
+      "segment": [[2.5, 5.0], [3.4, 5.0]],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D2",
+      "segment": [[6.6, 5.0], [7.3, 5.0]],
+      "is_egress": true,
+      "on_accessible_route": false
+    },
+    {
+      "id": "D-EXIT",
+      "segment": [[3.6, 6.4], [4.8, 6.4]],
+      "is_egress": true,
+      "on_accessible_route": true
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "point": [4.2, 6.4],
+      "capacity_people": 60,
+      "serves": ["C1"]
+    }
+  ],
+  "setbacks": {
+    "front_m": 4.0,
+    "side_m": 2.0,
+    "rear_m": 3.0
+  },
+  "occupant_load": 22
+}

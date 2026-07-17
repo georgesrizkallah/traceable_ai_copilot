@@ -1,0 +1,83 @@
+{
+ "case_11_undersized_room_area.json": {
+  "expected_check_types": [
+   "min_room_area"
+  ]
+ },
+ "case_12_narrow_room_width.json": {
+  "expected_check_types": [
+   "min_room_width"
+  ]
+ },
+ "case_13_narrow_egress_door.json": {
+  "expected_check_types": [
+   "min_door_width",
+   "accessible_door_width"
+  ]
+ },
+ "case_14_narrow_corridor.json": {
+  "expected_check_types": [
+   "min_corridor_width"
+  ]
+ },
+ "case_15_setback_violation.json": {
+  "expected_check_types": [
+   "min_setback"
+  ]
+ },
+ "case_16_excessive_travel_distance.json": {
+  "expected_check_types": [
+   "max_travel_distance"
+  ]
+ },
+ "case_17_long_dead_end.json": {
+  "expected_check_types": [
+   "max_dead_end_corridor"
+  ]
+ },
+ "case_18_unknown_room_use.json": {
+  "expected_check_types": [
+   "unknown_room_use"
+  ]
+ },
+ "case_19_missing_room_fields.json": {
+  "expected_check_types": [
+   "required_room_fields",
+   "min_room_area",
+   "min_room_width"
+  ]
+ },
+ "case_20_insufficient_exits.json": {
+  "expected_check_types": [
+   "min_exit_count_by_occupancy"
+  ]
+ },
+ "case_21_multiple_defects.json": {
+  "expected_check_types": [
+   "min_room_area",
+   "min_room_width",
+   "min_door_width",
+   "accessible_door_width",
+   "min_corridor_width",
+   "max_travel_distance"
+  ]
+ },
+ "case_22_disconnected_room.json": {
+  "expected_check_types": [
+   "room_has_door",
+   "max_computed_travel_distance",
+   "required_room_fields"
+  ]
+ },
+ "case_23_missing_fire_rating.json": {
+  "expected_check_types": [
+   "fire_rating_presence"
+  ]
+ },
+ "case_24_compliant_control_a.json": {
+  "expected_check_types": []
+ },
+ "case_25_compliant_control_b.json": {
+  "expected_check_types": []
+ }
+}

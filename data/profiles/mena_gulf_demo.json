@@ -1,0 +1,20 @@
+{
+  "profile_id": "mena_gulf_demo",
+  "jurisdiction": "MENA / Gulf-flavoured (demonstration)",
+  "description": "Demonstration overlay loosely reflecting Gulf/MENA civil-defence and Eurocode-influenced practice. Values are illustrative, not adopted code.",
+  "disclaimer": "demo_profile_not_legal_code",
+  "code_families": ["Civil Defence (sprinkler)", "Eurocode (structural)", "GSO/Estidama-influenced"],
+  "overrides": {
+    "discipline_rules": {
+      "FIRE-SPRINKLER-REQ": {"area_threshold_m2": 1000, "storey_threshold": 3},
+      "ACC-ROUTE-WIDTH": {"min_width_m": 1.2},
+      "ACC-DOOR-WIDTH": {"min_clear_m": 0.85},
+      "PLUMB-FIXTURE-COUNT": {"occupants_per_wc": 20},
+      "MEP-VENTILATION-RATE": {"rate_l_s_per_m2_by_use": {"office": 1.2, "classroom": 1.6, "assembly": 2.2, "retail": 1.0, "default": 1.1}},
+      "ENV-DAYLIGHT": {"min_glazing_fraction": 0.08}
+    },
+    "struct_rules": {
+      "ST-COVER-EXPOSURE": {}
+    }
+  }
+}

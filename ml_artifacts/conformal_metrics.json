@@ -1,0 +1,15 @@
+{
+  "task": "split conformal prediction (coverage guarantee)",
+  "n_calibration": 500,
+  "n_test": 500,
+  "nonconformity": "1 - p(true class)",
+  "results": {
+    "alpha_0.1": {
+      "target_coverage": 0.9,
+      "empirical_coverage": 0.934,
+      "avg_set_size": 0.962,
+      "qhat": 0.2976
+    }
+  },
+  "seed": 7
+}

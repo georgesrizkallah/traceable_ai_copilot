@@ -1,0 +1,83 @@
+{
+  "project": {
+    "building_type": "office",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 40.0,
+    "exit_separation_m": 24.0,
+    "name": "Case 05 - Connectivity Risk"
+  },
+  "rooms": [
+    {
+      "id": "R501",
+      "name": "Office",
+      "use": "office",
+      "area_m2": 15.0,
+      "width_m": 3.0,
+      "doors": []
+    },
+    {
+      "id": "R502",
+      "name": "Support Office",
+      "use": "office",
+      "area_m2": 12.0,
+      "width_m": 3.0,
+      "doors": [
+        "D502"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D502",
+      "width_m": 0.9,
+      "connects": [
+        "R502"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-EXIT",
+      "width_m": 1.0,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 1.3,
+      "dead_end_length_m": 2.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "R502",
+      "to": "CORR-1",
+      "distance_m": 3.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 5.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 40,
+      "serves": [
+        "CORR-1"
+      ]
+    }
+  ],
+  "occupant_load": 5,
+  "setbacks": {
+    "front_m": 4.0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "dsl_version": "codetrace-rule-dsl-v0.7",
+  "purpose": "Demonstrate how future official/commercial rulepacks can be authored in a normalized policy layer before compilation into executable checks.",
+  "policies": [
+    {
+      "policy_id": "POL-EGRESS-DOOR-001",
+      "title": "Pilot egress doors must meet the selected minimum clear width",
+      "check_type": "min_door_width",
+      "applies_to": {
+        "is_egress": true
+      },
+      "threshold": 0.9,
+      "unit": "m",
+      "severity": "fail",
+      "clause_reference": "DEMO-EGR 5.1",
+      "rationale": "Egress door width is a high-priority schematic risk because it can affect exit capacity and life-safety review.",
+      "risk_weight": 1.1,
+      "suggested_actions": [
+        "Increase clear door width.",
+        "Check door schedule export.",
+        "Ask code reviewer to confirm the selected occupancy profile."
+      ]
+    },
+    {
+      "policy_id": "POL-ACCESS-DOOR-001",
+      "title": "Accessible route doors require wider clear opening in the pilot profile",
+      "check_type": "accessible_door_width",
+      "applies_to": {
+        "on_accessible_route": true
+      },
+      "threshold": 0.85,
+      "unit": "m",
+      "severity": "warning",
+      "clause_reference": "DEMO-ACC 7.1",
+      "rationale": "Accessible-route metadata should be checked early so door schedules do not create downstream redesign risk.",
+      "risk_weight": 0.9,
+      "suggested_actions": [
+        "Confirm accessible path designation.",
+        "Increase door width where applicable.",
+        "Coordinate with accessibility consultant."
+      ]
+    },
+    {
+      "policy_id": "POL-DATA-ROOM-001",
+      "title": "Rooms must include enough metadata for automated schematic review",
+      "check_type": "required_room_fields",
+      "required_fields": [
+        "id",
+        "use",
+        "area_m2",
+        "doors"
+      ],
+      "severity": "warning",
+      "clause_reference": "DEMO-DATA 1.2",
+      "rationale": "Missing model data creates uncertainty and should be routed to the BIM coordinator before AI explanations are trusted.",
+      "risk_weight": 0.8,
+      "suggested_actions": [
+        "Complete room schedule.",
+        "Re-export IFC with spaces and quantities."
+      ]
+    }
+  ]
+}

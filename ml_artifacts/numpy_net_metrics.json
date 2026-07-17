@@ -1,0 +1,17 @@
+{
+  "task": "from-scratch NumPy MLP (failure classification)",
+  "architecture": [
+    25,
+    64,
+    32,
+    1
+  ],
+  "optimiser": "Adam",
+  "dropout": 0.1,
+  "epochs": 60,
+  "test_accuracy": 0.936,
+  "test_roc_auc": 0.9845,
+  "final_train_bce": 0.0655,
+  "gradient_check_max_rel_error": 6.737148342787856e-09,
+  "gradient_check_passed": true
+}

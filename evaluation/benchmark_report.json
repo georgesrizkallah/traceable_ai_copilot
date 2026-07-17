@@ -1,0 +1,401 @@
+{
+  "n_cases": 25,
+  "overall": {
+    "precision": 0.9672,
+    "recall": 0.9833,
+    "f1": 0.9752,
+    "tp": 59,
+    "fp": 2,
+    "fn": 1
+  },
+  "by_tier": {
+    "easy": {
+      "cases": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0
+    },
+    "hard": {
+      "cases": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "medium": {
+      "cases": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 0
+    },
+    "unspecified": {
+      "cases": 10,
+      "precision": 0.9474,
+      "recall": 0.973,
+      "f1": 0.96,
+      "tp": 36,
+      "fp": 2,
+      "fn": 1
+    }
+  },
+  "per_check_type_confusion": {
+    "max_computed_travel_distance": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "accessible_door_width": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "min_corridor_width": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "min_door_width": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "min_room_area": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "min_room_width": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "min_setback": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "fire_rating_presence": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "max_dead_end_corridor": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "max_travel_distance": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "min_egress_capacity": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.6667,
+      "f1": 0.8
+    },
+    "min_exit_count_by_occupancy": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "required_room_fields": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1": 0.8571
+    },
+    "room_has_door": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unknown_room_use": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "door_connectivity": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "required_project_fields": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "exit_separation_ratio": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 1.0,
+      "f1": 0.0
+    }
+  },
+  "negative_controls": {
+    "count": 3,
+    "clean": 3
+  },
+  "cases": [
+    {
+      "case": "case_01_compliant_small_office.json",
+      "tier": "unspecified",
+      "expected": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_02_small_room_and_door.json",
+      "tier": "unspecified",
+      "expected": 4,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_03_egress_risk.json",
+      "tier": "unspecified",
+      "expected": 6,
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_04_setback_risk.json",
+      "tier": "unspecified",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_05_connectivity_risk.json",
+      "tier": "unspecified",
+      "expected": 3,
+      "true_positive": 3,
+      "false_positive": 1,
+      "false_negative": 0
+    },
+    {
+      "case": "case_06_data_quality_gaps.json",
+      "tier": "unspecified",
+      "expected": 6,
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_07_school_occupancy_capacity.json",
+      "tier": "unspecified",
+      "expected": 3,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_08_accessibility_fire_metadata.json",
+      "tier": "unspecified",
+      "expected": 3,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_09_graph_disconnected_room.json",
+      "tier": "unspecified",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_10_mixed_use_high_risk.json",
+      "tier": "unspecified",
+      "expected": 10,
+      "true_positive": 9,
+      "false_positive": 1,
+      "false_negative": 1
+    },
+    {
+      "case": "case_11_undersized_room_area.json",
+      "tier": "easy",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_12_narrow_room_width.json",
+      "tier": "easy",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_13_narrow_egress_door.json",
+      "tier": "easy",
+      "expected": 2,
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_14_narrow_corridor.json",
+      "tier": "easy",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_15_setback_violation.json",
+      "tier": "easy",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_16_excessive_travel_distance.json",
+      "tier": "medium",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_17_long_dead_end.json",
+      "tier": "medium",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_18_unknown_room_use.json",
+      "tier": "medium",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_19_missing_room_fields.json",
+      "tier": "medium",
+      "expected": 3,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_20_insufficient_exits.json",
+      "tier": "medium",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_21_multiple_defects.json",
+      "tier": "hard",
+      "expected": 6,
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_22_disconnected_room.json",
+      "tier": "hard",
+      "expected": 3,
+      "true_positive": 3,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_23_missing_fire_rating.json",
+      "tier": "hard",
+      "expected": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_24_compliant_control_a.json",
+      "tier": "easy",
+      "expected": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "case": "case_25_compliant_control_b.json",
+      "tier": "easy",
+      "expected": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    }
+  ]
+}

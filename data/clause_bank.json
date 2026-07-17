@@ -1,0 +1,218 @@
+[
+  {
+    "clause_reference": "DEMO-DATA 1.1",
+    "title": "Project metadata completeness",
+    "text": "Compliance review depends on project context, jurisdiction, and design stage. Missing metadata weakens traceability. Threshold/requirement used by demo profile: ['name', 'building_type', 'code_profile', 'jurisdiction', 'design_stage'] ",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "DATA-R001"
+  },
+  {
+    "clause_reference": "DEMO-DATA 1.2",
+    "title": "Room model completeness",
+    "text": "Missing room metadata prevents reliable dimensional, occupancy, and egress checks. Threshold/requirement used by demo profile: ['id', 'use', 'area_m2', 'doors'] ",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "DATA-R002"
+  },
+  {
+    "clause_reference": "DEMO-DATA 1.3",
+    "title": "Recognized room-use classification",
+    "text": "Code applicability depends on room use. Unknown uses are a major source of false compliance assumptions. Threshold/requirement used by demo profile: context required ",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "DATA-R003"
+  },
+  {
+    "clause_reference": "DEMO-DIM 3.1",
+    "title": "Minimum office room area",
+    "text": "Office rooms should have enough usable area for basic furniture and circulation in the selected demo profile. Threshold/requirement used by demo profile: 9.0 m2",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "DIM-R001"
+  },
+  {
+    "clause_reference": "DEMO-DIM 3.2",
+    "title": "Minimum classroom area",
+    "text": "Small classrooms can trigger occupancy and egress concerns during schematic design. Threshold/requirement used by demo profile: 18.0 m2",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "DIM-R002"
+  },
+  {
+    "clause_reference": "DEMO-DIM 3.3",
+    "title": "Minimum habitable room width",
+    "text": "Habitable spaces should not be too narrow for normal use and furniture placement. Threshold/requirement used by demo profile: 2.4 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "DIM-R003"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.1",
+    "title": "Minimum egress door clear width",
+    "text": "Egress doors should provide enough clear width for safe passage in the selected demo profile. Threshold/requirement used by demo profile: 0.81 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R001"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.2",
+    "title": "Maximum explicit egress travel distance",
+    "text": "Early-stage layouts should flag overly long explicit routes from occupied rooms to exits. Threshold/requirement used by demo profile: 30.0 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R002"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.3",
+    "title": "Maximum graph-computed egress travel distance",
+    "text": "When adjacency metadata is available, the system computes a shortest path to an exit and flags excessive or disconnected routes. Threshold/requirement used by demo profile: 30.0 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R003"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.4",
+    "title": "Minimum exits for occupant load over 50",
+    "text": "The demo profile requires at least two exits when estimated occupant load exceeds 50. Threshold/requirement used by demo profile: 2 count",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R004"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.5",
+    "title": "Minimum egress capacity",
+    "text": "Exit capacity should be checked against estimated occupant load when capacity metadata is available. Threshold/requirement used by demo profile: context required people",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R005"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.6",
+    "title": "Minimum corridor width",
+    "text": "Corridors should provide enough width for basic circulation in schematic design. Threshold/requirement used by demo profile: 1.1 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R006"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.7",
+    "title": "Maximum dead-end corridor length",
+    "text": "Long dead-end corridors can increase evacuation risk and should be reviewed early. Threshold/requirement used by demo profile: 6.0 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R007"
+  },
+  {
+    "clause_reference": "DEMO-EGRESS 4.8",
+    "title": "Exit separation ratio",
+    "text": "Remote exits reduce common-mode egress failure. This demo checks separation as a ratio of floor diagonal. Threshold/requirement used by demo profile: 0.5 ratio",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "EG-R008"
+  },
+  {
+    "clause_reference": "DEMO-ACCESS 5.1",
+    "title": "Accessible-route door width",
+    "text": "Doors on an accessible route should be flagged when clear width is missing or below the configured profile threshold. Threshold/requirement used by demo profile: 0.85 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "ACC-R001"
+  },
+  {
+    "clause_reference": "DEMO-LAYOUT 6.1",
+    "title": "Occupied rooms should have at least one valid door",
+    "text": "Occupied spaces should have a detectable access connection. Threshold/requirement used by demo profile: 1 count",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "LAY-R001"
+  },
+  {
+    "clause_reference": "DEMO-LAYOUT 6.2",
+    "title": "Door should connect two spaces or a space and exterior",
+    "text": "A door without two connections can indicate an inaccessible room, broken adjacency, or incomplete model data. Threshold/requirement used by demo profile: 2 connections",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "LAY-R002"
+  },
+  {
+    "clause_reference": "DEMO-ZONING 7.1",
+    "title": "Minimum front setback",
+    "text": "The demo profile flags designs whose front setback is below the configured zoning threshold. Threshold/requirement used by demo profile: 3.0 m",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "ZONE-R001"
+  },
+  {
+    "clause_reference": "DEMO-FIRE 8.1",
+    "title": "Fire-rating metadata for assembly/support spaces",
+    "text": "Some higher-risk spaces need fire-separation review. The demo rule checks whether fire-rating metadata exists. Threshold/requirement used by demo profile: 60 minutes",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "Demonstration clause created for product prototype. Replace with licensed/official code text before real-world use.",
+    "rule_id": "FIRE-R001"
+  },
+  {
+    "clause_reference": "ASCE 7-22 Table 4.3-1",
+    "title": "Minimum uniformly distributed live loads",
+    "text": "Floors must be designed for the minimum uniformly distributed live load for their occupancy - for example about 2.4 kN/m2 for offices, 1.9 kN/m2 for residential, and 4.8 kN/m2 for assembly areas. The governing occupancy controls; under-loading a floor for its actual use is a design-risk discrepancy.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "ASCE 7-22 Table 4.3-1 (US minimum design loads). Demonstration reference; confirm against the adopted edition before real use.",
+    "rule_id": "LOAD-R001"
+  },
+  {
+    "clause_reference": "ASCE 7-22 1.5",
+    "title": "Risk category of buildings",
+    "text": "Buildings are assigned Risk Category I-IV by the nature of their occupancy and the consequence of failure; the category sets importance factors for snow, wind, seismic and ice loads. Misclassifying occupancy (for example treating an assembly building as ordinary) understates the design loads.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "ASCE 7-22 sec. 1.5 / Table 1.5-1. Demonstration reference.",
+    "rule_id": "LOAD-R002"
+  },
+  {
+    "clause_reference": "ASCE 7-22 2.3.1",
+    "title": "Strength design load combinations",
+    "text": "For strength (LRFD) design, members must be checked against factored load combinations such as 1.2D + 1.6L and combinations including wind and seismic. The envelope of these combinations, not the unfactored loads, governs member sizing.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "ASCE 7-22 sec. 2.3.1. Demonstration reference.",
+    "rule_id": "LOAD-R003"
+  },
+  {
+    "clause_reference": "IBC 1004.5",
+    "title": "Occupant load factors",
+    "text": "The occupant load of a space is the floor area assigned to the function divided by the occupant load factor of Table 1004.5 (for example 9.3 m2/person for business areas, 1.4 m2/person net for assembly with concentrated seating). Occupant load drives egress width and exit count.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "IBC sec. 1004.5 / Table 1004.5. Demonstration reference.",
+    "rule_id": "OCC-R001"
+  },
+  {
+    "clause_reference": "IBC 1006.2.1",
+    "title": "Egress: number of exits and access to exits",
+    "text": "Spaces must have access to the number of exits required by occupant load and travel distance; once an occupant load or common-path threshold is exceeded, a second independent exit or exit access is required. A single exit beyond the allowance is a life-safety discrepancy.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "IBC sec. 1006.2.1 / 1006.3. Demonstration reference.",
+    "rule_id": "EGR-R001"
+  },
+  {
+    "clause_reference": "IBC 1207.3",
+    "title": "Minimum room dimensions and ceiling height",
+    "text": "Habitable rooms must meet minimum floor-area and ceiling-height requirements (for example a minimum clear ceiling height of about 2.3 m over the required area). Rooms below the minimum dimension are non-compliant for habitable use.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "IBC sec. 1207.1/1207.3. Demonstration reference.",
+    "rule_id": "DIM-R001"
+  },
+  {
+    "clause_reference": "IBC Table 1020.2",
+    "title": "Minimum corridor width",
+    "text": "Corridor width is set by occupant load served, with a general minimum clear width (commonly 1120 mm, reduced to 915 mm for low occupant loads in some occupancies). Narrow corridors restrict egress capacity.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "IBC Table 1020.2. Demonstration reference.",
+    "rule_id": "EGR-R002"
+  },
+  {
+    "clause_reference": "IBC 1010.1.1",
+    "title": "Minimum door opening width",
+    "text": "Each required egress door must provide a minimum clear opening width (commonly 815 mm clear) when the door is open 90 degrees. Doors narrower than the minimum reduce egress capacity and accessibility.",
+    "source_type": "demo_profile_not_legal_code",
+    "source_note": "IBC sec. 1010.1.1. Demonstration reference.",
+    "rule_id": "EGR-R003"
+  }
+]

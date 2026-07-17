@@ -1,0 +1,47 @@
+{
+  "project": {
+    "name": "Loaded Frame — EC2 Capacity Demo",
+    "structure_type": "water_tank",
+    "exposure_class": "XD2",
+    "concrete": {"fck_mpa": 35},
+    "steel": {"fyk_mpa": 500}
+  },
+  "members": [
+    {
+      "id": "BEAM-1", "type": "beam", "width_mm": 300, "thickness_mm": 500,
+      "span_mm": 7500, "cover_mm": 35, "link_dia_mm": 10, "support_condition": "end_span",
+      "reinforcement": {"main_bar_dia_mm": 25, "layers": 1, "bars_per_layer": 3,
+                        "bar_spacing_mm": 90, "link_spacing_mm": 200},
+      "actions": {"Med_kNm": 280, "Ved_kN": 210}
+    },
+    {
+      "id": "BEAM-2-SLENDER", "type": "beam", "width_mm": 250, "thickness_mm": 350,
+      "span_mm": 8000, "cover_mm": 30, "link_dia_mm": 8, "support_condition": "simply_supported",
+      "reinforcement": {"main_bar_dia_mm": 16, "layers": 1, "bars_per_layer": 3,
+                        "bar_spacing_mm": 70, "link_spacing_mm": 250},
+      "actions": {"Med_kNm": 150, "Ved_kN": 95}
+    },
+    {
+      "id": "TANK-WALL-1", "type": "wall", "width_mm": 1000, "thickness_mm": 300,
+      "cover_mm": 45, "link_dia_mm": 0, "water_retaining": true, "crack_limit_mm": 0.2,
+      "reinforcement": {"main_bar_dia_mm": 16, "layers": 2, "bars_per_layer": 7,
+                        "bar_spacing_mm": 150},
+      "actions": {"Med_kNm": 70, "sigma_s_MPa": 220}
+    },
+    {
+      "id": "COLUMN-1", "type": "column", "width_mm": 300, "thickness_mm": 300,
+      "cover_mm": 35, "link_dia_mm": 8, "effective_length_mm": 4500,
+      "reinforcement": {"main_bar_dia_mm": 25, "layers": 1, "bars_per_layer": 4,
+                        "bar_spacing_mm": 80},
+      "actions": {"Ned_kN": 2100}
+    },
+    {
+      "id": "FLAT-SLAB-1", "type": "slab", "width_mm": 1000, "thickness_mm": 300,
+      "span_mm": 7000, "cover_mm": 30, "link_dia_mm": 0, "support_condition": "flat_slab",
+      "col_b_mm": 400, "col_h_mm": 400,
+      "reinforcement": {"main_bar_dia_mm": 20, "layers": 1, "bars_per_layer": 6,
+                        "bar_spacing_mm": 160},
+      "actions": {"Med_kNm": 120, "punch_load_kN": 900}
+    }
+  ]
+}

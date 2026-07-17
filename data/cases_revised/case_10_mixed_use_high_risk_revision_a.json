@@ -1,0 +1,159 @@
+{
+  "project": {
+    "building_type": "mixed_use",
+    "code_profile": "DEMO_AEC_STARTUP_PROFILE_V2",
+    "jurisdiction": "demo-not-legal",
+    "design_stage": "schematic",
+    "floor_diagonal_m": 70.0,
+    "exit_separation_m": 36.0,
+    "name": "Case 10 - Mixed Use Revision A"
+  },
+  "rooms": [
+    {
+      "id": "LAB1",
+      "name": "Lab",
+      "use": "lab",
+      "area_m2": 90.0,
+      "width_m": 8.0,
+      "doors": [
+        "D-LAB"
+      ],
+      "fire_rating_min": 60
+    },
+    {
+      "id": "K1",
+      "name": "Kitchen",
+      "use": "kitchen",
+      "area_m2": 35.0,
+      "width_m": 4.0,
+      "doors": [
+        "D-KIT"
+      ],
+      "fire_rating_min": 60
+    },
+    {
+      "id": "OFF1",
+      "name": "Small Office",
+      "use": "office",
+      "area_m2": 12.0,
+      "width_m": 3.0,
+      "doors": [
+        "D-OFF"
+      ]
+    }
+  ],
+  "doors": [
+    {
+      "id": "D-LAB",
+      "width_m": 0.92,
+      "connects": [
+        "LAB1",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-KIT",
+      "width_m": 0.92,
+      "connects": [
+        "K1",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": true
+    },
+    {
+      "id": "D-OFF",
+      "width_m": 0.92,
+      "connects": [
+        "OFF1",
+        "CORR-1"
+      ],
+      "is_egress": true,
+      "on_accessible_route": false
+    },
+    {
+      "id": "D-EXIT-A",
+      "width_m": 1.1,
+      "connects": [
+        "CORR-1",
+        "EXIT-A"
+      ],
+      "is_egress": true
+    },
+    {
+      "id": "D-EXIT-B",
+      "width_m": 1.1,
+      "connects": [
+        "CORR-2",
+        "EXIT-B"
+      ],
+      "is_egress": true
+    }
+  ],
+  "corridors": [
+    {
+      "id": "CORR-1",
+      "width_m": 1.25,
+      "dead_end_length_m": 8.0
+    },
+    {
+      "id": "CORR-2",
+      "width_m": 1.2,
+      "dead_end_length_m": 0.0
+    }
+  ],
+  "adjacency": [
+    {
+      "from": "LAB1",
+      "to": "CORR-1",
+      "distance_m": 14.0
+    },
+    {
+      "from": "K1",
+      "to": "CORR-1",
+      "distance_m": 6.0
+    },
+    {
+      "from": "OFF1",
+      "to": "CORR-1",
+      "distance_m": 4.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "EXIT-A",
+      "distance_m": 16.0
+    },
+    {
+      "from": "CORR-1",
+      "to": "CORR-2",
+      "distance_m": 12.0
+    },
+    {
+      "from": "CORR-2",
+      "to": "EXIT-B",
+      "distance_m": 8.0
+    }
+  ],
+  "exits": [
+    {
+      "id": "EXIT-A",
+      "capacity_people": 50,
+      "serves": [
+        "CORR-1"
+      ]
+    },
+    {
+      "id": "EXIT-B",
+      "capacity_people": 50,
+      "serves": [
+        "CORR-2"
+      ]
+    }
+  ],
+  "setbacks": {
+    "front_m": 3.0,
+    "side_m": 3.0
+  }
+}

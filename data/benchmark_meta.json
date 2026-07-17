@@ -1,0 +1,94 @@
+{
+ "case_11_undersized_room_area.json": {
+  "tier": "easy",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_12_narrow_room_width.json": {
+  "tier": "easy",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_13_narrow_egress_door.json": {
+  "tier": "easy",
+  "disciplines": [
+   "architectural",
+   "accessibility"
+  ]
+ },
+ "case_14_narrow_corridor.json": {
+  "tier": "easy",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_15_setback_violation.json": {
+  "tier": "easy",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_16_excessive_travel_distance.json": {
+  "tier": "medium",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_17_long_dead_end.json": {
+  "tier": "medium",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_18_unknown_room_use.json": {
+  "tier": "medium",
+  "disciplines": [
+   "data_quality"
+  ]
+ },
+ "case_19_missing_room_fields.json": {
+  "tier": "medium",
+  "disciplines": [
+   "data_quality"
+  ]
+ },
+ "case_20_insufficient_exits.json": {
+  "tier": "medium",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_21_multiple_defects.json": {
+  "tier": "hard",
+  "disciplines": [
+   "architectural",
+   "accessibility"
+  ]
+ },
+ "case_22_disconnected_room.json": {
+  "tier": "hard",
+  "disciplines": [
+   "architectural"
+  ]
+ },
+ "case_23_missing_fire_rating.json": {
+  "tier": "hard",
+  "disciplines": [
+   "fire"
+  ]
+ },
+ "case_24_compliant_control_a.json": {
+  "tier": "easy",
+  "disciplines": [
+   "none"
+  ]
+ },
+ "case_25_compliant_control_b.json": {
+  "tier": "easy",
+  "disciplines": [
+   "none"
+  ]
+ }
+}

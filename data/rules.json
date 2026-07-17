@@ -1,0 +1,356 @@
+[
+  {
+    "rule_id": "DATA-R001",
+    "name": "Project metadata completeness",
+    "check_type": "required_project_fields",
+    "required_fields": [
+      "name",
+      "building_type",
+      "code_profile",
+      "jurisdiction",
+      "design_stage"
+    ],
+    "severity": "warning",
+    "clause_reference": "DEMO-DATA 1.1",
+    "rationale": "Compliance review depends on project context, jurisdiction, and design stage. Missing metadata weakens traceability.",
+    "risk_weight": 0.7,
+    "suggested_actions": [
+      "Confirm jurisdiction and code profile.",
+      "Add design stage and building type to the project metadata.",
+      "Lock the selected rule profile before relying on findings."
+    ]
+  },
+  {
+    "rule_id": "DATA-R002",
+    "name": "Room model completeness",
+    "check_type": "required_room_fields",
+    "required_fields": [
+      "id",
+      "use",
+      "area_m2",
+      "doors"
+    ],
+    "severity": "warning",
+    "clause_reference": "DEMO-DATA 1.2",
+    "rationale": "Missing room metadata prevents reliable dimensional, occupancy, and egress checks.",
+    "risk_weight": 0.8,
+    "suggested_actions": [
+      "Complete the room schedule.",
+      "Export room areas and door references from BIM.",
+      "Flag the room for manual review if geometry is not available."
+    ]
+  },
+  {
+    "rule_id": "DATA-R003",
+    "name": "Recognized room-use classification",
+    "check_type": "unknown_room_use",
+    "severity": "warning",
+    "clause_reference": "DEMO-DATA 1.3",
+    "rationale": "Code applicability depends on room use. Unknown uses are a major source of false compliance assumptions.",
+    "risk_weight": 0.9,
+    "suggested_actions": [
+      "Map the room to a supported use category.",
+      "Add a custom load factor in the selected code profile.",
+      "Ask a code reviewer to confirm ambiguous uses."
+    ]
+  },
+  {
+    "rule_id": "DIM-R001",
+    "name": "Minimum office room area",
+    "check_type": "min_room_area",
+    "applies_to": {
+      "room_use": [
+        "office"
+      ]
+    },
+    "threshold": 9.0,
+    "unit": "m2",
+    "severity": "warning",
+    "clause_reference": "DEMO-DIM 3.1",
+    "rationale": "Office rooms should have enough usable area for basic furniture and circulation in the selected demo profile.",
+    "risk_weight": 0.6,
+    "suggested_actions": [
+      "Increase the room area above the configured minimum.",
+      "Review whether the room use has been classified correctly.",
+      "Check whether a project-specific exception or local amendment applies."
+    ]
+  },
+  {
+    "rule_id": "DIM-R002",
+    "name": "Minimum classroom area",
+    "check_type": "min_room_area",
+    "applies_to": {
+      "room_use": [
+        "classroom"
+      ]
+    },
+    "threshold": 18.0,
+    "unit": "m2",
+    "severity": "warning",
+    "clause_reference": "DEMO-DIM 3.2",
+    "rationale": "Small classrooms can trigger occupancy and egress concerns during schematic design.",
+    "risk_weight": 0.75,
+    "suggested_actions": [
+      "Increase classroom area.",
+      "Reduce planned capacity.",
+      "Review the educational occupancy assumptions."
+    ]
+  },
+  {
+    "rule_id": "DIM-R003",
+    "name": "Minimum habitable room width",
+    "check_type": "min_room_width",
+    "applies_to": {
+      "room_use": [
+        "office",
+        "classroom",
+        "bedroom",
+        "living_room",
+        "habitable"
+      ]
+    },
+    "threshold": 2.4,
+    "unit": "m",
+    "severity": "warning",
+    "clause_reference": "DEMO-DIM 3.3",
+    "rationale": "Habitable spaces should not be too narrow for normal use and furniture placement.",
+    "risk_weight": 0.55,
+    "suggested_actions": [
+      "Increase the clear room width.",
+      "Move partitions or adjust furniture layout.",
+      "Review whether the space should be classified as service/storage instead."
+    ]
+  },
+  {
+    "rule_id": "EG-R001",
+    "name": "Minimum egress door clear width",
+    "check_type": "min_door_width",
+    "applies_to": {
+      "is_egress": true
+    },
+    "threshold": 0.81,
+    "unit": "m",
+    "severity": "fail",
+    "clause_reference": "DEMO-EGRESS 4.1",
+    "rationale": "Egress doors should provide enough clear width for safe passage in the selected demo profile.",
+    "risk_weight": 1.1,
+    "suggested_actions": [
+      "Increase the door clear width.",
+      "Confirm whether the door is part of the egress route.",
+      "Check door swing and obstruction conditions in the detailed design phase."
+    ]
+  },
+  {
+    "rule_id": "EG-R002",
+    "name": "Maximum explicit egress travel distance",
+    "check_type": "max_travel_distance",
+    "threshold": 30.0,
+    "unit": "m",
+    "severity": "fail",
+    "clause_reference": "DEMO-EGRESS 4.2",
+    "rationale": "Early-stage layouts should flag overly long explicit routes from occupied rooms to exits.",
+    "risk_weight": 1.2,
+    "suggested_actions": [
+      "Add or relocate an exit.",
+      "Shorten the corridor path to the exit.",
+      "Reconfigure room placement around the egress core."
+    ]
+  },
+  {
+    "rule_id": "EG-R003",
+    "name": "Maximum graph-computed egress travel distance",
+    "check_type": "max_computed_travel_distance",
+    "threshold": 30.0,
+    "unit": "m",
+    "severity": "fail",
+    "clause_reference": "DEMO-EGRESS 4.3",
+    "rationale": "When adjacency metadata is available, the system computes a shortest path to an exit and flags excessive or disconnected routes.",
+    "risk_weight": 1.25,
+    "suggested_actions": [
+      "Add adjacency/path metadata.",
+      "Add or relocate exits.",
+      "Reduce travel distance through corridor reconfiguration."
+    ]
+  },
+  {
+    "rule_id": "EG-R004",
+    "name": "Minimum exits for occupant load over 50",
+    "check_type": "min_exit_count_by_occupancy",
+    "threshold": 2,
+    "condition": {
+      "occupant_load_gt": 50
+    },
+    "unit": "count",
+    "severity": "fail",
+    "clause_reference": "DEMO-EGRESS 4.4",
+    "rationale": "The demo profile requires at least two exits when estimated occupant load exceeds 50.",
+    "risk_weight": 1.25,
+    "suggested_actions": [
+      "Add a second independent exit.",
+      "Reduce occupant load through program or area revisions.",
+      "Confirm occupant-load calculation assumptions."
+    ]
+  },
+  {
+    "rule_id": "EG-R005",
+    "name": "Minimum egress capacity",
+    "check_type": "min_egress_capacity",
+    "unit": "people",
+    "severity": "fail",
+    "clause_reference": "DEMO-EGRESS 4.5",
+    "rationale": "Exit capacity should be checked against estimated occupant load when capacity metadata is available.",
+    "risk_weight": 1.15,
+    "suggested_actions": [
+      "Increase exit width/capacity.",
+      "Add additional exits.",
+      "Verify occupant-load and capacity calculations with a code consultant."
+    ]
+  },
+  {
+    "rule_id": "EG-R006",
+    "name": "Minimum corridor width",
+    "check_type": "min_corridor_width",
+    "threshold": 1.1,
+    "unit": "m",
+    "severity": "warning",
+    "clause_reference": "DEMO-EGRESS 4.6",
+    "rationale": "Corridors should provide enough width for basic circulation in schematic design.",
+    "risk_weight": 0.9,
+    "suggested_actions": [
+      "Increase corridor width.",
+      "Check whether the corridor serves an occupant load requiring a wider dimension.",
+      "Review obstructions and door swings in detailed design."
+    ]
+  },
+  {
+    "rule_id": "EG-R007",
+    "name": "Maximum dead-end corridor length",
+    "check_type": "max_dead_end_corridor",
+    "threshold": 6.0,
+    "unit": "m",
+    "severity": "warning",
+    "clause_reference": "DEMO-EGRESS 4.7",
+    "rationale": "Long dead-end corridors can increase evacuation risk and should be reviewed early.",
+    "risk_weight": 0.95,
+    "suggested_actions": [
+      "Add a secondary path or exit.",
+      "Shorten the dead-end segment.",
+      "Confirm whether local code allows the condition."
+    ]
+  },
+  {
+    "rule_id": "EG-R008",
+    "name": "Exit separation ratio",
+    "check_type": "exit_separation_ratio",
+    "threshold": 0.5,
+    "unit": "ratio",
+    "severity": "warning",
+    "clause_reference": "DEMO-EGRESS 4.8",
+    "rationale": "Remote exits reduce common-mode egress failure. This demo checks separation as a ratio of floor diagonal.",
+    "risk_weight": 0.9,
+    "suggested_actions": [
+      "Move exits farther apart.",
+      "Add a remote exit.",
+      "Confirm whether sprinklered-building exceptions apply."
+    ]
+  },
+  {
+    "rule_id": "ACC-R001",
+    "name": "Accessible-route door width",
+    "check_type": "accessible_door_width",
+    "threshold": 0.85,
+    "unit": "m",
+    "severity": "warning",
+    "clause_reference": "DEMO-ACCESS 5.1",
+    "rationale": "Doors on an accessible route should be flagged when clear width is missing or below the configured profile threshold.",
+    "risk_weight": 0.85,
+    "suggested_actions": [
+      "Increase accessible-route door width.",
+      "Confirm actual clear opening, not nominal door size.",
+      "Review accessible route continuity."
+    ]
+  },
+  {
+    "rule_id": "LAY-R001",
+    "name": "Occupied rooms should have at least one valid door",
+    "check_type": "room_has_door",
+    "applies_to": {
+      "room_use_not": [
+        "storage",
+        "shaft",
+        "void",
+        "service",
+        "mechanical"
+      ]
+    },
+    "threshold": 1,
+    "unit": "count",
+    "severity": "fail",
+    "clause_reference": "DEMO-LAYOUT 6.1",
+    "rationale": "Occupied spaces should have a detectable access connection.",
+    "risk_weight": 1.0,
+    "suggested_actions": [
+      "Add a door to the room.",
+      "Correct the BIM/JSON door reference.",
+      "Check whether the space is wrongly classified as occupied."
+    ]
+  },
+  {
+    "rule_id": "LAY-R002",
+    "name": "Door should connect two spaces or a space and exterior",
+    "check_type": "door_connectivity",
+    "threshold": 2,
+    "unit": "connections",
+    "severity": "warning",
+    "clause_reference": "DEMO-LAYOUT 6.2",
+    "rationale": "A door without two connections can indicate an inaccessible room, broken adjacency, or incomplete model data.",
+    "risk_weight": 0.75,
+    "suggested_actions": [
+      "Update door-space connection metadata.",
+      "Check whether the door is misplaced or floating.",
+      "Confirm exterior doors are labeled with an exterior or exit connection."
+    ]
+  },
+  {
+    "rule_id": "ZONE-R001",
+    "name": "Minimum front setback",
+    "check_type": "min_setback",
+    "applies_to": {
+      "setback_key": "front_m"
+    },
+    "threshold": 3.0,
+    "unit": "m",
+    "severity": "warning",
+    "clause_reference": "DEMO-ZONING 7.1",
+    "rationale": "The demo profile flags designs whose front setback is below the configured zoning threshold.",
+    "risk_weight": 0.65,
+    "suggested_actions": [
+      "Move the building footprint away from the front property line.",
+      "Check local zoning exceptions.",
+      "Confirm property-line and setback inputs are correct."
+    ]
+  },
+  {
+    "rule_id": "FIRE-R001",
+    "name": "Fire-rating metadata for assembly/support spaces",
+    "check_type": "fire_rating_presence",
+    "applies_to": {
+      "room_use": [
+        "assembly",
+        "lab",
+        "kitchen"
+      ]
+    },
+    "threshold": 60,
+    "unit": "minutes",
+    "severity": "warning",
+    "clause_reference": "DEMO-FIRE 8.1",
+    "rationale": "Some higher-risk spaces need fire-separation review. The demo rule checks whether fire-rating metadata exists.",
+    "risk_weight": 0.8,
+    "suggested_actions": [
+      "Add fire-rating metadata to the BIM/room schedule.",
+      "Review separation requirements with a code consultant.",
+      "Reclassify the room if the use is incorrect."
+    ]
+  }
+]

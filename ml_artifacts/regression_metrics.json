@@ -1,0 +1,31 @@
+{
+  "task": "predict EC2 capacity utilisation (regression surrogate)",
+  "n_samples": 1500,
+  "n_features": 11,
+  "seed": 13,
+  "target": "max(flexure, shear, deflection) utilisation, clipped to [0,3]",
+  "models": {
+    "linear_baseline": {
+      "r2": 0.6455,
+      "mae": 0.366,
+      "rmse": 0.4677,
+      "cv_r2_mean": 0.649,
+      "cv_r2_std": 0.0335
+    },
+    "gradient_boosting": {
+      "r2": 0.9217,
+      "mae": 0.1698,
+      "rmse": 0.2198,
+      "cv_r2_mean": 0.9069,
+      "cv_r2_std": 0.0114
+    },
+    "mlp_regressor": {
+      "r2": 0.9334,
+      "mae": 0.1539,
+      "rmse": 0.2027,
+      "cv_r2_mean": 0.9234,
+      "cv_r2_std": 0.0032
+    }
+  },
+  "best_model": "mlp_regressor"
+}

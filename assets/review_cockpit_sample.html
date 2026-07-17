@@ -1,0 +1,1104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeTrace AI — Review Cockpit · Civic Center — Multi-discipline Demo</title>
+<style>
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563a8;--bg:#f1f5f9;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.45}
+header{background:linear-gradient(120deg,#0f172a,#1e3a5f);color:#fff;padding:22px 30px}
+header .brand{font-weight:700;letter-spacing:.3px;font-size:19px}
+header .brand span{color:#7db1e8}
+header .meta{margin-top:6px;font-size:13px;color:#bcd2ea}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 30px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:18px 0;
+  box-shadow:0 1px 2px rgba(15,23,42,.04)}
+h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h3{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:18px 0 10px}
+.tag{font-size:11px;font-weight:600;background:#ede7f6;color:#6c3483;padding:2px 9px;border-radius:20px;text-transform:none;letter-spacing:0}
+.kpi-row{display:flex;flex-wrap:wrap;gap:14px}
+.kpi{flex:1;min-width:165px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi-val{font-size:30px;font-weight:700;line-height:1}
+.kpi-label{font-size:13px;font-weight:600;margin-top:8px}
+.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:3px}
+.bars{margin-top:6px}
+.bar-row{display:flex;align-items:center;gap:12px;margin:7px 0}
+.bar-label{width:140px;font-size:13px;font-weight:600;text-align:right;flex-shrink:0}
+.bar-label.sm{width:200px;font-weight:500;font-size:12px;font-family:ui-monospace,Menlo,monospace}
+.bar-track{flex:1;height:16px;background:#eef2f7;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#2563a8,#c0392b);border-radius:8px}
+.bar-fill.ml{background:linear-gradient(90deg,#6c3483,#9b59b6)}
+.bar-val{width:120px;font-size:12px;color:var(--muted)}
+.bar-val.sm{width:60px}
+.chip{display:inline-block;min-width:18px;text-align:center;font-size:10.5px;font-weight:700;
+  border-radius:5px;padding:0 4px;margin-left:3px;color:#fff}
+.chip.f{background:#c0392b}.chip.w{background:#d68910}.chip.p{background:#1e8449}
+.matrix{border-collapse:collapse;margin:6px 0}
+.matrix th,.matrix td{border:1px solid var(--line);text-align:center}
+.matrix td{width:42px;height:38px;font-size:15px;color:#fff;font-weight:700}
+.matrix th.rowhead{padding:0 12px;text-align:right;font-size:12px;background:#f8fafc}
+.matrix th.rot{height:96px;vertical-align:bottom;background:#f8fafc}
+.matrix th.rot span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:600;
+  display:inline-block;padding:8px 2px;white-space:nowrap}
+.matrix td.diag{background:#0f172a}
+.matrix td.empty{background:#eef2f7}
+.matrix td.cell{cursor:default}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;align-items:center}
+.chip-btn{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 13px;
+  cursor:pointer;font-weight:600;color:#334155}
+.chip-btn.off{opacity:.32}
+.sev-btn{font-size:12px;border:0;color:#fff;border-radius:20px;padding:5px 13px;cursor:pointer;font-weight:700}
+.finding{border:1px solid var(--line);border-radius:9px;margin:7px 0;overflow:hidden}
+.f-head{display:flex;align-items:center;gap:11px;padding:10px 14px;cursor:pointer;background:#fff}
+.f-head:hover{background:#f8fafc}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.f-rule{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;min-width:175px}
+.f-disc{font-size:12px;color:var(--muted);flex:1}
+.f-risk{font-size:12px;font-weight:700;color:#c0392b;min-width:40px;text-align:right}
+.f-tog{color:#94a3b8;font-size:12px}
+.f-body{display:none;padding:0 14px 14px 35px;border-top:1px solid var(--line)}
+.finding.open .f-body{display:block}
+.finding.open .f-tog{transform:rotate(180deg)}
+.f-msg{font-size:13.5px;margin:11px 0 7px}
+.mr{display:inline-block;font-size:12.5px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;
+  padding:3px 9px;border-radius:6px}
+.f-meta{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:9px 0}
+.f-expl{font-size:12.5px;color:#475569;background:#f8fafc;border-left:3px solid var(--accent);
+  padding:8px 12px;border-radius:0 6px 6px 0}
+.muted{color:var(--muted)}.small{font-size:11.5px}
+.disclaimer{margin-top:22px;font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:middle}
+</style></head><body>
+<header>
+  <div class="brand">CodeTrace <span>AI</span> — Review Cockpit</div>
+  <div class="meta">Civic Center — Multi-discipline Demo · assembly ·
+    profile <b>generic_demo</b> (Generic baseline (demonstration)) ·
+    generated 2026-06-21 09:44 UTC</div>
+</header>
+<div class="wrap">
+  <section class="card"><h2>Executive summary</h2><div class="kpi-row"><div class="kpi"><div class="kpi-val" style="color:#c0392b">23.3%</div>
+      <div class="kpi-label">Compliance rate</div><div class="kpi-sub">14 of 60 decided checks pass</div></div><div class="kpi"><div class="kpi-val" style="color:#d68910">46</div>
+      <div class="kpi-label">Open issues</div><div class="kpi-sub">15 failures · 31 warnings</div></div><div class="kpi"><div class="kpi-val" style="color:#c0392b">1406</div>
+      <div class="kpi-label">Weighted risk</div><div class="kpi-sub">severity-weighted, open findings</div></div><div class="kpi"><div class="kpi-val" style="color:#2563a8">6</div>
+      <div class="kpi-label">Disciplines</div><div class="kpi-sub">reviewed in this model</div></div><div class="kpi"><div class="kpi-val" style="color:#7d3c98">4</div>
+      <div class="kpi-label">Coordination conflicts</div><div class="kpi-sub">cross-discipline interface clashes</div></div></div></section>
+
+  <section class="card"><h2>Severity-weighted risk by discipline</h2>
+    <div class="bars"><div class="bar-row">
+          <div class="bar-label">Architectural</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <div class="bar-val">730
+            <span class="chip f">6</span><span class="chip w">16</span>
+            <span class="chip p">0</span></div></div><div class="bar-row">
+          <div class="bar-label">Coordination</div>
+          <div class="bar-track"><div class="bar-fill" style="width:33%"></div></div>
+          <div class="bar-val">242
+            <span class="chip f">4</span><span class="chip w">0</span>
+            <span class="chip p">2</span></div></div><div class="bar-row">
+          <div class="bar-label">Accessibility</div>
+          <div class="bar-track"><div class="bar-fill" style="width:27%"></div></div>
+          <div class="bar-val">201
+            <span class="chip f">3</span><span class="chip w">2</span>
+            <span class="chip p">3</span></div></div><div class="bar-row">
+          <div class="bar-label">MEP</div>
+          <div class="bar-track"><div class="bar-fill" style="width:13%"></div></div>
+          <div class="bar-val">92
+            <span class="chip f">1</span><span class="chip w">3</span>
+            <span class="chip p">1</span></div></div><div class="bar-row">
+          <div class="bar-label">Fire / Life-safety</div>
+          <div class="bar-track"><div class="bar-fill" style="width:13%"></div></div>
+          <div class="bar-val">92
+            <span class="chip f">1</span><span class="chip w">2</span>
+            <span class="chip p">4</span></div></div><div class="bar-row">
+          <div class="bar-label">Environmental</div>
+          <div class="bar-track"><div class="bar-fill" style="width:5%"></div></div>
+          <div class="bar-val">35
+            <span class="chip f">0</span><span class="chip w">6</span>
+            <span class="chip p">3</span></div></div><div class="bar-row">
+          <div class="bar-label">Plumbing</div>
+          <div class="bar-track"><div class="bar-fill" style="width:2%"></div></div>
+          <div class="bar-val">14
+            <span class="chip f">0</span><span class="chip w">2</span>
+            <span class="chip p">1</span></div></div></div>
+    <div class="legend"><span><i style="background:#c0392b"></i>fail</span>
+      <span><i style="background:#d68910"></i>warning</span>
+      <span><i style="background:#1e8449"></i>pass</span></div></section>
+
+  <section class="card"><h2>Cross-discipline coordination matrix
+    <span class="tag">interface conflicts</span></h2>
+    <table class="matrix"><thead><tr><th></th><th class='rot'><span>Fire / Life-safety</span></th><th class='rot'><span>MEP</span></th><th class='rot'><span>Plumbing</span></th><th class='rot'><span>Accessibility</span></th><th class='rot'><span>Environmental</span></th><th class='rot'><span>Architectural</span></th></tr></thead>
+      <tbody><tr><th class='rowhead'>Fire / Life-safety</th><td class='diag'></td><td class='cell' style='background:#c0392b' title='Fire / Life-safety ↔ MEP: 2 check(s), 1 conflict(s), risk 60'>⚠</td><td class='cell' style='background:#c0392b' title='Fire / Life-safety ↔ Plumbing: 1 check(s), 1 conflict(s), risk 68'>⚠</td><td class='cell' style='background:#c0392b' title='Fire / Life-safety ↔ Accessibility: 2 check(s), 1 conflict(s), risk 58'>⚠</td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td></tr><tr><th class='rowhead'>MEP</th><td class='cell' style='background:#c0392b' title='MEP ↔ Fire / Life-safety: 2 check(s), 1 conflict(s), risk 60'>⚠</td><td class='diag'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td></tr><tr><th class='rowhead'>Plumbing</th><td class='cell' style='background:#c0392b' title='Plumbing ↔ Fire / Life-safety: 1 check(s), 1 conflict(s), risk 68'>⚠</td><td class='empty' title='no interface conflict checked'></td><td class='diag'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td></tr><tr><th class='rowhead'>Accessibility</th><td class='cell' style='background:#c0392b' title='Accessibility ↔ Fire / Life-safety: 2 check(s), 1 conflict(s), risk 58'>⚠</td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='diag'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td></tr><tr><th class='rowhead'>Environmental</th><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='diag'></td><td class='empty' title='no interface conflict checked'></td></tr><tr><th class='rowhead'>Architectural</th><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='empty' title='no interface conflict checked'></td><td class='diag'></td></tr></tbody></table>
+      <p class="muted small">Green = interface checked and consistent · Red = conflict the two trades must
+      resolve · blank = no coordination check defined for that pair. Hover a cell for detail.</p></section>
+
+  <section class="card"><h2>Learned model layer <span class="tag">research / upgrade track</span></h2>
+      <div class="kpi-row"><div class="kpi"><div class="kpi-val" style="color:#6c3483">0.9958</div>
+      <div class="kpi-label">Structural model</div><div class="kpi-sub">5-fold CV ROC-AUC</div></div><div class="kpi"><div class="kpi-val" style="color:#6c3483">0.9964</div>
+      <div class="kpi-label">Multi-discipline model</div><div class="kpi-sub">5-fold CV ROC-AUC</div></div><div class="kpi"><div class="kpi-val" style="color:#6c3483">80%</div>
+      <div class="kpi-label">Anomaly detection</div><div class="kpi-sub">OOD designs caught</div></div><div class="kpi"><div class="kpi-val" style="color:#6c3483">0.9981</div>
+      <div class="kpi-label">RL triage</div><div class="kpi-sub">of oracle ordering</div></div></div>
+      <h3>What drives the structural model (permutation importance)</h3>
+      <div class="bars"><div class="bar-row"><div class="bar-label sm">cover_mm</div>
+      <div class="bar-track"><div class="bar-fill ml" style="width:100%"></div></div>
+      <div class="bar-val sm">0.304</div></div><div class="bar-row"><div class="bar-label sm">waterstop_present</div>
+      <div class="bar-track"><div class="bar-fill ml" style="width:34%"></div></div>
+      <div class="bar-val sm">0.103</div></div><div class="bar-row"><div class="bar-label sm">has_base_joint</div>
+      <div class="bar-track"><div class="bar-fill ml" style="width:32%"></div></div>
+      <div class="bar-val sm">0.098</div></div><div class="bar-row"><div class="bar-label sm">exposure_severity</div>
+      <div class="bar-track"><div class="bar-fill ml" style="width:31%"></div></div>
+      <div class="bar-val sm">0.093</div></div><div class="bar-row"><div class="bar-label sm">layers</div>
+      <div class="bar-track"><div class="bar-fill ml" style="width:13%"></div></div>
+      <div class="bar-val sm">0.041</div></div><div class="bar-row"><div class="bar-label sm">main_bar_dia_mm</div>
+      <div class="bar-track"><div class="bar-fill ml" style="width:13%"></div></div>
+      <div class="bar-val sm">0.039</div></div></div>
+      <p class="muted small">The model's top driver is the same parameter the deterministic check keys on —
+      evidence it learned real structure. The runtime stays deterministic; the model is a pre-screen,
+      anomaly signal and triage, never the decision-maker.</p></section>
+
+  <section class="card"><h2>Findings explorer <span class="tag">61 findings · all cited</span></h2>
+    <div class="controls">
+      <span style="font-size:12px;font-weight:600;color:#475569">Discipline:</span><button class='chip-btn' data-disc='accessibility'>Accessibility</button><button class='chip-btn' data-disc='architectural'>Architectural</button><button class='chip-btn' data-disc='coordination'>Coordination</button><button class='chip-btn' data-disc='environmental'>Environmental</button><button class='chip-btn' data-disc='fire'>Fire / Life-safety</button><button class='chip-btn' data-disc='mep'>MEP</button><button class='chip-btn' data-disc='plumbing'>Plumbing</button>
+      <span style="font-size:12px;font-weight:600;color:#475569;margin-left:10px">Severity:</span>
+      <button class="sev-btn" data-sev="fail" style="background:#c0392b">Fail</button>
+      <button class="sev-btn" data-sev="warning" style="background:#d68910">Warning</button>
+      <button class="sev-btn" data-sev="pass" style="background:#1e8449">Pass</button>
+    </div>
+    <div id="findings"><div class="finding" data-disc="architectural" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">EG-R004</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">100.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Estimated occupant load is 1114, requiring at least 2 exits in the demo profile; only 0 exit(s) were provided.</p>
+            <span class='mr'>measured <b>0count</b> vs required <b>2count</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-EGRESS 4.4</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-001 concerns project Civic Center — Multi-discipline Demo. The deterministic checker measured 0 count against a required value of 2 count. The rule referenced is EG-R004 / DEMO-EGRESS 4.4, and the retrieved evidence says: Trace bridge for EG-R004 / Minimum exits for occupant load over 50. The deterministic check type is min_exit_count_by_occupancy. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-EGRESS 4.4: Minimum exits for occupant load over 50. Clause summary: The demo profile requires at least two exits when estimated occupant load exceeds 50. Threshold/requirement used by demo profile: 2 count [bridge:EG-R004:6de12294] Recommended next action: Add a second independent exit..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">LAY-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">90.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Occupied room HALL-1 has no valid door/access connection in the input.</p>
+            <span class='mr'>measured <b>0count</b> vs required <b>1count</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-002 concerns room HALL-1. The deterministic checker measured 0 count against a required value of 1 count. The rule referenced is LAY-R001 / DEMO-LAYOUT 6.1, and the retrieved evidence says: Trace bridge for LAY-R001 / Occupied rooms should have at least one valid door. The deterministic check type is room_has_door. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-LAYOUT 6.1: Occupied rooms should have at least one valid door. Clause summary: Occupied spaces should have a detectable access connection. Threshold/requirement used by demo profile: 1 count [bridge:LAY-R001:a5a0c389] Recommended next action: Add a door to the room..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">LAY-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">90.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Occupied room OFF-1 has no valid door/access connection in the input.</p>
+            <span class='mr'>measured <b>0count</b> vs required <b>1count</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-003 concerns room OFF-1. The deterministic checker measured 0 count against a required value of 1 count. The rule referenced is LAY-R001 / DEMO-LAYOUT 6.1, and the retrieved evidence says: Trace bridge for LAY-R001 / Occupied rooms should have at least one valid door. The deterministic check type is room_has_door. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-LAYOUT 6.1: Occupied rooms should have at least one valid door. Clause summary: Occupied spaces should have a detectable access connection. Threshold/requirement used by demo profile: 1 count [bridge:LAY-R001:a5a0c389] Recommended next action: Add a door to the room..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">LAY-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">90.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Occupied room CLS-1 has no valid door/access connection in the input.</p>
+            <span class='mr'>measured <b>0count</b> vs required <b>1count</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-004 concerns room CLS-1. The deterministic checker measured 0 count against a required value of 1 count. The rule referenced is LAY-R001 / DEMO-LAYOUT 6.1, and the retrieved evidence says: Trace bridge for LAY-R001 / Occupied rooms should have at least one valid door. The deterministic check type is room_has_door. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-LAYOUT 6.1: Occupied rooms should have at least one valid door. Clause summary: Occupied spaces should have a detectable access connection. Threshold/requirement used by demo profile: 1 count [bridge:LAY-R001:a5a0c389] Recommended next action: Add a door to the room..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">LAY-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">90.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Occupied room COR-1 has no valid door/access connection in the input.</p>
+            <span class='mr'>measured <b>0count</b> vs required <b>1count</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-005 concerns room COR-1. The deterministic checker measured 0 count against a required value of 1 count. The rule referenced is LAY-R001 / DEMO-LAYOUT 6.1, and the retrieved evidence says: Trace bridge for LAY-R001 / Occupied rooms should have at least one valid door. The deterministic check type is room_has_door. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-LAYOUT 6.1: Occupied rooms should have at least one valid door. Clause summary: Occupied spaces should have a detectable access connection. Threshold/requirement used by demo profile: 1 count [bridge:LAY-R001:a5a0c389] Recommended next action: Add a door to the room..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">LAY-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">90.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Occupied room ELEC-1 has no valid door/access connection in the input.</p>
+            <span class='mr'>measured <b>0count</b> vs required <b>1count</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-006 concerns room ELEC-1. The deterministic checker measured 0 count against a required value of 1 count. The rule referenced is LAY-R001 / DEMO-LAYOUT 6.1, and the retrieved evidence says: Trace bridge for LAY-R001 / Occupied rooms should have at least one valid door. The deterministic check type is room_has_door. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-LAYOUT 6.1: Occupied rooms should have at least one valid door. Clause summary: Occupied spaces should have a detectable access connection. Threshold/requirement used by demo profile: 1 count [bridge:LAY-R001:a5a0c389] Recommended next action: Add a door to the room..</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">FIRE-SPRINKLER-REQ</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">76.5</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Sprinklers required by area/height (1918 m2 / 5 storeys) but not provided.</p>
+            <span class='mr'>measured <b>not sprinklered</b> vs required <b>sprinklers required</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-SPR-1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-001 concerns project fire. The deterministic checker measured not sprinklered against a required value of sprinklers required. The rule referenced is FIRE-SPRINKLER-REQ / FIRE-SPR-1, and the retrieved evidence says: Rule FIRE-SPRINKLER-REQ: Automatic sprinklers required by area/height. Check type: FIRE-SPRINKLER-REQ. Rationale: fire check, basis: code.. Clause reference: FIRE-SPR-1. Suggested actions:  [rule:FIRE-SPRINKLER-REQ:f466d806] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="coordination" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">COORD-SPRINKLER-WATER</span>
+            <span class="f-disc">Coordination · Fire / Life-safety ↔ Plumbing</span>
+            <span class="f-risk">68.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">A sprinkler system is required/declared but no suppression-water supply (tank or flow) is provided.</p>
+            <span class='mr'>measured <b>none declared</b> vs required <b>supply required</b></span>
+            <div class="f-meta"><span>Clause <b>—</b></span>
+              <span>Priority P1</span>
+              <span>Basis coordination</span></div>
+            <p class="f-expl">Finding X-003 concerns project suppression. The deterministic checker measured none declared against a required value of supply required. The rule referenced is COORD-SPRINKLER-WATER / None, and the retrieved evidence says: Trace bridge for FIRE-SPRINKLER-REQ / Automatic sprinklers required by area/height. The deterministic check type is FIRE-SPRINKLER-REQ. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is FIRE-SPR-1: Automatic sprinkler provision by area/height. Clause summary: Buildings above a threshold floor area or storey height are provided with automatic sprinkler protection to control fire growth and protect means of escape. [bridge:FIRE-SPRINKLER-REQ:6a189df0] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="mep" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">MEP-ELEC-CLEARANCE</span>
+            <span class="f-disc">MEP</span>
+            <span class="f-risk">65.6</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Working clearance 0.80 m at ELEC-1 (below 1.0 m).</p>
+            <span class='mr'>measured <b>0.8m</b> vs required <b>1.0m</b></span>
+            <div class="f-meta"><span>Clause <b>MEP-CLR-1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-014 concerns room ELEC-1. The deterministic checker measured 0.80 m against a required value of 1.00 m. The rule referenced is MEP-ELEC-CLEARANCE / MEP-CLR-1, and the retrieved evidence says: Rule MEP-ELEC-CLEARANCE: Electrical equipment working clearance. Check type: MEP-ELEC-CLEARANCE. Rationale: mep check, basis: code.. Clause reference: MEP-CLR-1. Suggested actions:  [rule:MEP-ELEC-CLEARANCE:8c5835b3] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">ACC-ROUTE-WIDTH</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">64.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible route COR-1 width 1.05 m (below 1.2 m).</p>
+            <span class='mr'>measured <b>1.05m</b> vs required <b>1.2m</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-ROUTE-1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-017 concerns room COR-1. The deterministic checker measured 1.05 m against a required value of 1.20 m. The rule referenced is ACC-ROUTE-WIDTH / ACC-ROUTE-1, and the retrieved evidence says: Trace bridge for ACC-ROUTE-WIDTH / Accessible route clear width. The deterministic check type is ACC-ROUTE-WIDTH. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ACC-ROUTE-1: Accessible route clear width. Clause summary: An accessible route provides a minimum clear width for wheelchair passage along corridors and circulation spaces. [bridge:ACC-ROUTE-WIDTH:b94eaa08] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">ACC-RAMP-SLOPE</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">62.3</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Ramp RMP-2 slope 1:8.0 (steeper than 1:12).</p>
+            <span class='mr'>measured <b>1:8.0</b> vs required <b>1:12</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-RAMP-1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-019 concerns ramp RMP-2. The deterministic checker measured 1:8.0 against a required value of 1:12. The rule referenced is ACC-RAMP-SLOPE / ACC-RAMP-1, and the retrieved evidence says: Rule ACC-RAMP-SLOPE: Ramp slope within accessible limit. Check type: ACC-RAMP-SLOPE. Rationale: accessibility check, basis: code.. Clause reference: ACC-RAMP-1. Suggested actions:  [rule:ACC-RAMP-SLOPE:7f25dbcd] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="coordination" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">COORD-DUCT-FIRE-DAMPER</span>
+            <span class="f-disc">Coordination · MEP ↔ Fire / Life-safety</span>
+            <span class="f-risk">60.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Duct SUP-1 crosses a fire-compartment boundary without a fire damper.</p>
+            <span class='mr'>measured <b>no damper</b> vs required <b>fire damper</b></span>
+            <div class="f-meta"><span>Clause <b>—</b></span>
+              <span>Priority P2</span>
+              <span>Basis coordination</span></div>
+            <p class="f-expl">Finding X-005 concerns duct SUP-1. The deterministic checker measured no damper against a required value of fire damper. The rule referenced is COORD-DUCT-FIRE-DAMPER / None, and the retrieved evidence says: Rule FIRE-R001: Fire-rating metadata for assembly/support spaces. Check type: fire_rating_presence. Rationale: Some higher-risk spaces need fire-separation review. The demo rule checks whether fire-rating metadata exists.. Clause reference: DEMO-FIRE 8.1. Threshold: 60. Unit: minutes. Suggested actions: Add fire-rating metadata to the BIM/room schedule.; Review separation requirements with a code consultant.; Reclassify the room if the use is incorrect. [rule:FIRE-R001:426c15e1] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="coordination" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">COORD-DOOR-EGRESS-ACCESS</span>
+            <span class="f-disc">Coordination · Fire / Life-safety ↔ Accessibility</span>
+            <span class="f-risk">57.6</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Door D-D serves both egress and an accessible route; clear width 0.82 m vs stricter 0.85 m.</p>
+            <span class='mr'>measured <b>0.82m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>—</b></span>
+              <span>Priority P2</span>
+              <span>Basis coordination</span></div>
+            <p class="f-expl">Finding X-002 concerns door D-D. The deterministic checker measured 0.82 m against a required value of 0.85 m. The rule referenced is COORD-DOOR-EGRESS-ACCESS / None, and the retrieved evidence says: Doors on an accessible route provide a minimum clear opening width so a wheelchair can pass. [clause:ACC-DOOR-1:0:4ba8be6e] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">ACC-WC-PROVISION</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">57.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">No accessible sanitary facility provided.</p>
+            <span class='mr'>measured <b>0</b> vs required <b>&gt;= 1</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-WC-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-005 concerns project accessible_wc. The deterministic checker measured 0 against a required value of &gt;= 1. The rule referenced is ACC-WC-PROVISION / ACC-WC-1, and the retrieved evidence says: Rule ACC-WC-PROVISION: Accessible sanitary facility provided. Check type: ACC-WC-PROVISION. Rationale: accessibility check, basis: code.. Clause reference: ACC-WC-1. Suggested actions:  [rule:ACC-WC-PROVISION:6b4a5acd] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="coordination" data-sev="fail">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#c0392b"></span>
+            <span class="f-rule">COORD-MEP-EQUIPMENT-LOAD</span>
+            <span class="f-disc">Coordination · MEP ↔ MEP</span>
+            <span class="f-risk">56.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Connected equipment 240 kW (~267 kVA) vs supply 250 kVA.</p>
+            <span class='mr'>measured <b>250kVA</b> vs required <b>266.7kVA</b></span>
+            <div class="f-meta"><span>Clause <b>—</b></span>
+              <span>Priority P2</span>
+              <span>Basis coordination</span></div>
+            <p class="f-expl">Finding X-004 concerns project electrical. The deterministic checker measured 250 kVA against a required value of 266.70 kVA. The rule referenced is COORD-MEP-EQUIPMENT-LOAD / None, and the retrieved evidence says: Trace bridge for MEP-ELEC-CAPACITY / Electrical capacity covers estimated load. The deterministic check type is MEP-ELEC-CAPACITY. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is MEP-ELEC-1: Electrical supply capacity vs estimated load. Clause summary: The distribution board/transformer capacity should exceed the estimated connected load (a load density by use applied to floor area) with margin for diversity and growth. [bridge:MEP-ELEC-CAPACITY:f18f1f22] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R003</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">36.5</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room ELEC-1 has an unknown or missing use classification: &#x27;electrical&#x27;.</p>
+            <span class='mr'>measured <b>electrical</b> vs required <b>recognized room use</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.3</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-007 concerns room ELEC-1. The deterministic checker measured electrical against a required value of recognized room use. The rule referenced is DATA-R003 / DEMO-DATA 1.3, and the retrieved evidence says: Rule DATA-R003: Recognized room-use classification. Check type: unknown_room_use. Rationale: Code applicability depends on room use. Unknown uses are a major source of false compliance assumptions.. Clause reference: DEMO-DATA 1.3. Suggested actions: Map the room to a supported use category.; Add a custom load factor in the selected code profile.; Ask a code reviewer to confirm ambiguous uses. [rule:DATA-R003:2579c0bf] Recommended next action: Map the room to a supported use category..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">32.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room HALL-1 is missing required model fields: doors.</p>
+            <span class='mr'>measured <b>[&#x27;doors&#x27;]</b> vs required <b>[&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-008 concerns room HALL-1. The deterministic checker measured [&#x27;doors&#x27;] against a required value of [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]. The rule referenced is DATA-R002 / DEMO-DATA 1.2, and the retrieved evidence says: Trace bridge for DATA-R002 / Room model completeness. The deterministic check type is required_room_fields. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-DATA 1.2: Room model completeness. Clause summary: Missing room metadata prevents reliable dimensional, occupancy, and egress checks. Threshold/requirement used by demo profile: [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]  [bridge:DATA-R002:3d7d048a] Recommended next action: Complete the room schedule..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">32.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room OFF-1 is missing required model fields: doors.</p>
+            <span class='mr'>measured <b>[&#x27;doors&#x27;]</b> vs required <b>[&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-009 concerns room OFF-1. The deterministic checker measured [&#x27;doors&#x27;] against a required value of [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]. The rule referenced is DATA-R002 / DEMO-DATA 1.2, and the retrieved evidence says: Trace bridge for DATA-R002 / Room model completeness. The deterministic check type is required_room_fields. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-DATA 1.2: Room model completeness. Clause summary: Missing room metadata prevents reliable dimensional, occupancy, and egress checks. Threshold/requirement used by demo profile: [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]  [bridge:DATA-R002:3d7d048a] Recommended next action: Complete the room schedule..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">32.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room CLS-1 is missing required model fields: doors.</p>
+            <span class='mr'>measured <b>[&#x27;doors&#x27;]</b> vs required <b>[&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-010 concerns room CLS-1. The deterministic checker measured [&#x27;doors&#x27;] against a required value of [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]. The rule referenced is DATA-R002 / DEMO-DATA 1.2, and the retrieved evidence says: Trace bridge for DATA-R002 / Room model completeness. The deterministic check type is required_room_fields. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-DATA 1.2: Room model completeness. Clause summary: Missing room metadata prevents reliable dimensional, occupancy, and egress checks. Threshold/requirement used by demo profile: [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]  [bridge:DATA-R002:3d7d048a] Recommended next action: Complete the room schedule..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">32.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room COR-1 is missing required model fields: doors.</p>
+            <span class='mr'>measured <b>[&#x27;doors&#x27;]</b> vs required <b>[&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-011 concerns room COR-1. The deterministic checker measured [&#x27;doors&#x27;] against a required value of [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]. The rule referenced is DATA-R002 / DEMO-DATA 1.2, and the retrieved evidence says: Trace bridge for DATA-R002 / Room model completeness. The deterministic check type is required_room_fields. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-DATA 1.2: Room model completeness. Clause summary: Missing room metadata prevents reliable dimensional, occupancy, and egress checks. Threshold/requirement used by demo profile: [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]  [bridge:DATA-R002:3d7d048a] Recommended next action: Complete the room schedule..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">32.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room ELEC-1 is missing required model fields: doors.</p>
+            <span class='mr'>measured <b>[&#x27;doors&#x27;]</b> vs required <b>[&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-012 concerns room ELEC-1. The deterministic checker measured [&#x27;doors&#x27;] against a required value of [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]. The rule referenced is DATA-R002 / DEMO-DATA 1.2, and the retrieved evidence says: Trace bridge for DATA-R002 / Room model completeness. The deterministic check type is required_room_fields. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-DATA 1.2: Room model completeness. Clause summary: Missing room metadata prevents reliable dimensional, occupancy, and egress checks. Threshold/requirement used by demo profile: [&#x27;id&#x27;, &#x27;use&#x27;, &#x27;area_m2&#x27;, &#x27;doors&#x27;]  [bridge:DATA-R002:3d7d048a] Recommended next action: Complete the room schedule..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">LAY-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">30.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Door D-A has 0 connection(s); expected at least 2.</p>
+            <span class='mr'>measured <b>0connections</b> vs required <b>2connections</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-013 concerns door D-A. The deterministic checker measured 0 connections against a required value of 2 connections. The rule referenced is LAY-R002 / DEMO-LAYOUT 6.2, and the retrieved evidence says: Rule LAY-R002: Door should connect two spaces or a space and exterior. Check type: door_connectivity. Rationale: A door without two connections can indicate an inaccessible room, broken adjacency, or incomplete model data.. Clause reference: DEMO-LAYOUT 6.2. Threshold: 2. Unit: connections. Suggested actions: Update door-space connection metadata.; Check whether the door is misplaced or floating.; Confirm exterior doors are labeled with an exterior or exit connection. [rule:LAY-R002:99de2c90] Recommended next action: Update door-space connection metadata..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">LAY-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">30.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Door D-B has 0 connection(s); expected at least 2.</p>
+            <span class='mr'>measured <b>0connections</b> vs required <b>2connections</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-014 concerns door D-B. The deterministic checker measured 0 connections against a required value of 2 connections. The rule referenced is LAY-R002 / DEMO-LAYOUT 6.2, and the retrieved evidence says: Rule LAY-R002: Door should connect two spaces or a space and exterior. Check type: door_connectivity. Rationale: A door without two connections can indicate an inaccessible room, broken adjacency, or incomplete model data.. Clause reference: DEMO-LAYOUT 6.2. Threshold: 2. Unit: connections. Suggested actions: Update door-space connection metadata.; Check whether the door is misplaced or floating.; Confirm exterior doors are labeled with an exterior or exit connection. [rule:LAY-R002:99de2c90] Recommended next action: Update door-space connection metadata..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">LAY-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">30.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Door D-C has 0 connection(s); expected at least 2.</p>
+            <span class='mr'>measured <b>0connections</b> vs required <b>2connections</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-015 concerns door D-C. The deterministic checker measured 0 connections against a required value of 2 connections. The rule referenced is LAY-R002 / DEMO-LAYOUT 6.2, and the retrieved evidence says: Rule LAY-R002: Door should connect two spaces or a space and exterior. Check type: door_connectivity. Rationale: A door without two connections can indicate an inaccessible room, broken adjacency, or incomplete model data.. Clause reference: DEMO-LAYOUT 6.2. Threshold: 2. Unit: connections. Suggested actions: Update door-space connection metadata.; Check whether the door is misplaced or floating.; Confirm exterior doors are labeled with an exterior or exit connection. [rule:LAY-R002:99de2c90] Recommended next action: Update door-space connection metadata..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">LAY-R002</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">30.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Door D-D has 0 connection(s); expected at least 2.</p>
+            <span class='mr'>measured <b>0connections</b> vs required <b>2connections</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-LAYOUT 6.2</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-016 concerns door D-D. The deterministic checker measured 0 connections against a required value of 2 connections. The rule referenced is LAY-R002 / DEMO-LAYOUT 6.2, and the retrieved evidence says: Rule LAY-R002: Door should connect two spaces or a space and exterior. Check type: door_connectivity. Rationale: A door without two connections can indicate an inaccessible room, broken adjacency, or incomplete model data.. Clause reference: DEMO-LAYOUT 6.2. Threshold: 2. Unit: connections. Suggested actions: Update door-space connection metadata.; Check whether the door is misplaced or floating.; Confirm exterior doors are labeled with an exterior or exit connection. [rule:LAY-R002:99de2c90] Recommended next action: Update door-space connection metadata..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ACC-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">28.7</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible-route door D-B clear width is missing or below the configured threshold.</p>
+            <span class='mr'>measured <b>0.78m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-ACCESS 5.1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-017 concerns door D-B. The deterministic checker measured 0.78 m against a required value of 0.85 m. The rule referenced is ACC-R001 / DEMO-ACCESS 5.1, and the retrieved evidence says: Rule ACC-R001: Accessible-route door width. Check type: accessible_door_width. Rationale: Doors on an accessible route should be flagged when clear width is missing or below the configured profile threshold.. Clause reference: DEMO-ACCESS 5.1. Threshold: 0.85. Unit: m. Suggested actions: Increase accessible-route door width.; Confirm actual clear opening, not nominal door size.; Review accessible route continuity. [rule:ACC-R001:f58c7ca4] Recommended next action: Increase accessible-route door width..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ACC-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">28.7</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible-route door D-D clear width is missing or below the configured threshold.</p>
+            <span class='mr'>measured <b>0.82m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-ACCESS 5.1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-018 concerns door D-D. The deterministic checker measured 0.82 m against a required value of 0.85 m. The rule referenced is ACC-R001 / DEMO-ACCESS 5.1, and the retrieved evidence says: Rule ACC-R001: Accessible-route door width. Check type: accessible_door_width. Rationale: Doors on an accessible route should be flagged when clear width is missing or below the configured profile threshold.. Clause reference: DEMO-ACCESS 5.1. Threshold: 0.85. Unit: m. Suggested actions: Increase accessible-route door width.; Confirm actual clear opening, not nominal door size.; Review accessible route continuity. [rule:ACC-R001:f58c7ca4] Recommended next action: Increase accessible-route door width..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">DATA-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">28.3</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Missing project metadata fields: jurisdiction, design_stage.</p>
+            <span class='mr'>measured <b>[&#x27;jurisdiction&#x27;, &#x27;design_stage&#x27;]</b> vs required <b>[&#x27;name&#x27;, &#x27;building_type&#x27;, &#x27;code_profile&#x27;, &#x27;jurisdiction&#x27;, &#x27;design_stage&#x27;]</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-DATA 1.1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-019 concerns project metadata. The deterministic checker measured [&#x27;jurisdiction&#x27;, &#x27;design_stage&#x27;] against a required value of [&#x27;name&#x27;, &#x27;building_type&#x27;, &#x27;code_profile&#x27;, &#x27;jurisdiction&#x27;, &#x27;design_stage&#x27;]. The rule referenced is DATA-R001 / DEMO-DATA 1.1, and the retrieved evidence says: Compliance review depends on project context, jurisdiction, and design stage. Missing metadata weakens traceability. Threshold/requirement used by demo profile: [&#x27;name&#x27;, &#x27;building_type&#x27;, &#x27;code_profile&#x27;, &#x27;jurisdiction&#x27;, &#x27;design_stage&#x27;] [clause:DEMO-DATA 1.1:0:2c5b91b1] Recommended next action: Confirm jurisdiction and code profile..</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">FIRE-COMPARTMENT-AREA</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">24.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">assembly compartment HALL-1 is 1450 m2 (above the 1000 m2 limit).</p>
+            <span class='mr'>measured <b>1450m2</b> vs required <b>1000m2</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-COMP-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-006 concerns room HALL-1. The deterministic checker measured 1450 m2 against a required value of 1000 m2. The rule referenced is FIRE-COMPARTMENT-AREA / FIRE-COMP-1, and the retrieved evidence says: Rule FIRE-COMPARTMENT-AREA: Compartment floor area within limit. Check type: FIRE-COMPARTMENT-AREA. Rationale: fire check, basis: code.. Clause reference: FIRE-COMP-1. Suggested actions:  [rule:FIRE-COMPARTMENT-AREA:cb435d2d] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">EG-R003</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">22.5</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">No exits were provided, so computed travel distance cannot be verified.</p>
+            <span class='mr'>measured <b>0m</b> vs required <b>1m</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-EGRESS 4.3</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-020 concerns project exits. The deterministic checker measured 0 m against a required value of 1 m. The rule referenced is EG-R003 / DEMO-EGRESS 4.3, and the retrieved evidence says: Rule EG-R003: Maximum graph-computed egress travel distance. Check type: max_computed_travel_distance. Rationale: When adjacency metadata is available, the system computes a shortest path to an exit and flags excessive or disconnected routes.. Clause reference: DEMO-EGRESS 4.3. Threshold: 30.0. Unit: m. Suggested actions: Add adjacency/path metadata.; Add or relocate exits.; Reduce travel distance through corridor reconfiguration. [rule:EG-R003:dbaf99c6] Recommended next action: Add adjacency/path metadata..</p>
+          </div></div><div class="finding" data-disc="mep" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">MEP-VENTILATION-RATE</span>
+            <span class="f-disc">MEP</span>
+            <span class="f-risk">22.1</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room HALL-1 ventilation 2400 l/s vs 2900 l/s required.</p>
+            <span class='mr'>measured <b>2400l/s</b> vs required <b>2900.0l/s</b></span>
+            <div class="f-meta"><span>Clause <b>MEP-VENT-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-011 concerns room HALL-1. The deterministic checker measured 2400 l/s against a required value of 2900.00 l/s. The rule referenced is MEP-VENTILATION-RATE / MEP-VENT-1, and the retrieved evidence says: Rule MEP-VENTILATION-RATE: Minimum ventilation rate met. Check type: MEP-VENTILATION-RATE. Rationale: mep check, basis: code.. Clause reference: MEP-VENT-1. Suggested actions:  [rule:MEP-VENTILATION-RATE:44cbfa21] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="mep" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">MEP-VENTILATION-RATE</span>
+            <span class="f-disc">MEP</span>
+            <span class="f-risk">22.1</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room OFF-1 ventilation 180 l/s vs 240 l/s required.</p>
+            <span class='mr'>measured <b>180l/s</b> vs required <b>240.0l/s</b></span>
+            <div class="f-meta"><span>Clause <b>MEP-VENT-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-012 concerns room OFF-1. The deterministic checker measured 180 l/s against a required value of 240.00 l/s. The rule referenced is MEP-VENTILATION-RATE / MEP-VENT-1, and the retrieved evidence says: Rule MEP-VENTILATION-RATE: Minimum ventilation rate met. Check type: MEP-VENTILATION-RATE. Rationale: mep check, basis: code.. Clause reference: MEP-VENT-1. Suggested actions:  [rule:MEP-VENTILATION-RATE:44cbfa21] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="mep" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">MEP-VENTILATION-RATE</span>
+            <span class="f-disc">MEP</span>
+            <span class="f-risk">22.1</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room CLS-1 ventilation 110 l/s vs 135 l/s required.</p>
+            <span class='mr'>measured <b>110l/s</b> vs required <b>135.0l/s</b></span>
+            <div class="f-meta"><span>Clause <b>MEP-VENT-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-013 concerns room CLS-1. The deterministic checker measured 110 l/s against a required value of 135.00 l/s. The rule referenced is MEP-VENTILATION-RATE / MEP-VENT-1, and the retrieved evidence says: Rule MEP-VENTILATION-RATE: Minimum ventilation rate met. Check type: MEP-VENTILATION-RATE. Rationale: mep check, basis: code.. Clause reference: MEP-VENT-1. Suggested actions:  [rule:MEP-VENTILATION-RATE:44cbfa21] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ACC-DOOR-WIDTH</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">21.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible door D-B clear width 0.78 m (below 0.85 m).</p>
+            <span class='mr'>measured <b>0.78m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-DOOR-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-021 concerns door D-B. The deterministic checker measured 0.78 m against a required value of 0.85 m. The rule referenced is ACC-DOOR-WIDTH / ACC-DOOR-1, and the retrieved evidence says: Trace bridge for ACC-DOOR-WIDTH / Accessible door clear width. The deterministic check type is ACC-DOOR-WIDTH. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ACC-DOOR-1: Accessible door clear opening width. Clause summary: Doors on an accessible route provide a minimum clear opening width so a wheelchair can pass. [bridge:ACC-DOOR-WIDTH:cb8832c8] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ACC-DOOR-WIDTH</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">21.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible door D-D clear width 0.82 m (below 0.85 m).</p>
+            <span class='mr'>measured <b>0.82m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-DOOR-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-023 concerns door D-D. The deterministic checker measured 0.82 m against a required value of 0.85 m. The rule referenced is ACC-DOOR-WIDTH / ACC-DOOR-1, and the retrieved evidence says: Trace bridge for ACC-DOOR-WIDTH / Accessible door clear width. The deterministic check type is ACC-DOOR-WIDTH. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ACC-DOOR-1: Accessible door clear opening width. Clause summary: Doors on an accessible route provide a minimum clear opening width so a wheelchair can pass. [bridge:ACC-DOOR-WIDTH:cb8832c8] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="plumbing" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">PLUMB-FIXTURE-COUNT</span>
+            <span class="f-disc">Plumbing</span>
+            <span class="f-risk">18.4</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">8 WC(s) for 654 occupants; ~27 needed.</p>
+            <span class='mr'>measured <b>8WCs</b> vs required <b>27WCs</b></span>
+            <div class="f-meta"><span>Clause <b>PLUMB-FIX-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-004 concerns project sanitary. The deterministic checker measured 8 WCs against a required value of 27 WCs. The rule referenced is PLUMB-FIXTURE-COUNT / PLUMB-FIX-1, and the retrieved evidence says: Rule PLUMB-FIXTURE-COUNT: Sanitary fixtures adequate for occupancy. Check type: PLUMB-FIXTURE-COUNT. Rationale: plumbing check, basis: code.. Clause reference: PLUMB-FIX-1. Suggested actions:  [rule:PLUMB-FIXTURE-COUNT:c866e517] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="plumbing" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">PLUMB-DRAIN-SLOPE</span>
+            <span class="f-disc">Plumbing</span>
+            <span class="f-risk">16.6</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Drain DR-2 (100 mm) gradient 1:400 vs min 1:80.</p>
+            <span class='mr'>measured <b>1:400</b> vs required <b>1:80</b></span>
+            <div class="f-meta"><span>Clause <b>PLUMB-SLOPE-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-016 concerns drain DR-2. The deterministic checker measured 1:400 against a required value of 1:80. The rule referenced is PLUMB-DRAIN-SLOPE / PLUMB-SLOPE-1, and the retrieved evidence says: Rule PLUMB-DRAIN-SLOPE: Drainage gradient at least minimum. Check type: PLUMB-DRAIN-SLOPE. Rationale: plumbing check, basis: code.. Clause reference: PLUMB-SLOPE-1. Suggested actions:  [rule:PLUMB-DRAIN-SLOPE:70a37335] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ENV-LPD</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">15.5</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room HALL-1 lighting 12.8 W/m2 (above 12 W/m2).</p>
+            <span class='mr'>measured <b>12.8W/m2</b> vs required <b>12W/m2</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-LPD-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-030 concerns room HALL-1. The deterministic checker measured 12.80 W/m2 against a required value of 12 W/m2. The rule referenced is ENV-LPD / ENV-LPD-1, and the retrieved evidence says: Trace bridge for ENV-LPD / Lighting power density limit. The deterministic check type is ENV-LPD. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ENV-LPD-1: Lighting power density limit by use. Clause summary: Installed lighting power per unit floor area is capped by use to limit energy consumption. [bridge:ENV-LPD:eb661362] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ENV-LPD</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">15.5</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room OFF-1 lighting 11.0 W/m2 (above 10 W/m2).</p>
+            <span class='mr'>measured <b>11.0W/m2</b> vs required <b>10W/m2</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-LPD-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-031 concerns room OFF-1. The deterministic checker measured 11.00 W/m2 against a required value of 10 W/m2. The rule referenced is ENV-LPD / ENV-LPD-1, and the retrieved evidence says: Trace bridge for ENV-LPD / Lighting power density limit. The deterministic check type is ENV-LPD. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ENV-LPD-1: Lighting power density limit by use. Clause summary: Installed lighting power per unit floor area is capped by use to limit energy consumption. [bridge:ENV-LPD:eb661362] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ENV-LPD</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">15.5</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room CLS-1 lighting 12.0 W/m2 (above 11 W/m2).</p>
+            <span class='mr'>measured <b>12.0W/m2</b> vs required <b>11W/m2</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-LPD-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-032 concerns room CLS-1. The deterministic checker measured 12.00 W/m2 against a required value of 11 W/m2. The rule referenced is ENV-LPD / ENV-LPD-1, and the retrieved evidence says: Trace bridge for ENV-LPD / Lighting power density limit. The deterministic check type is ENV-LPD. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ENV-LPD-1: Lighting power density limit by use. Clause summary: Installed lighting power per unit floor area is capped by use to limit energy consumption. [bridge:ENV-LPD:eb661362] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">FIRE-EXTINGUISHER-COVERAGE</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">14.8</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">6 extinguisher(s) provided; ~10 needed for 1918 m2.</p>
+            <span class='mr'>measured <b>6units</b> vs required <b>10units</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-EXT-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-002 concerns project fire_extinguishers. The deterministic checker measured 6 units against a required value of 10 units. The rule referenced is FIRE-EXTINGUISHER-COVERAGE / FIRE-EXT-1, and the retrieved evidence says: Rule FIRE-EXTINGUISHER-COVERAGE: Portable extinguisher coverage. Check type: FIRE-EXTINGUISHER-COVERAGE. Rationale: fire check, basis: good_practice.. Clause reference: FIRE-EXT-1. Suggested actions:  [rule:FIRE-EXTINGUISHER-COVERAGE:347accc1] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ENV-DAYLIGHT</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">14.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room HALL-1 glazing 7% of floor (below 10%).</p>
+            <span class='mr'>measured <b>7%</b> vs required <b>&gt;= 10%</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-DAY-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-024 concerns room HALL-1. The deterministic checker measured 7% against a required value of &gt;= 10%. The rule referenced is ENV-DAYLIGHT / ENV-DAY-1, and the retrieved evidence says: Trace bridge for ENV-DAYLIGHT / Daylight glazing fraction. The deterministic check type is ENV-DAYLIGHT. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ENV-DAY-1: Daylight: glazing area vs floor area. Clause summary: Habitable rooms provide a glazed area that is a minimum fraction of the floor area to give adequate daylight. [bridge:ENV-DAYLIGHT:a9d1d25c] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ENV-DAYLIGHT</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">14.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room OFF-1 glazing 6% of floor (below 10%).</p>
+            <span class='mr'>measured <b>6%</b> vs required <b>&gt;= 10%</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-DAY-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-025 concerns room OFF-1. The deterministic checker measured 6% against a required value of &gt;= 10%. The rule referenced is ENV-DAYLIGHT / ENV-DAY-1, and the retrieved evidence says: Trace bridge for ENV-DAYLIGHT / Daylight glazing fraction. The deterministic check type is ENV-DAYLIGHT. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ENV-DAY-1: Daylight: glazing area vs floor area. Clause summary: Habitable rooms provide a glazed area that is a minimum fraction of the floor area to give adequate daylight. [bridge:ENV-DAYLIGHT:a9d1d25c] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ENV-DAYLIGHT</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">14.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room CLS-1 glazing 7% of floor (below 10%).</p>
+            <span class='mr'>measured <b>7%</b> vs required <b>&gt;= 10%</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-DAY-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-026 concerns room CLS-1. The deterministic checker measured 7% against a required value of &gt;= 10%. The rule referenced is ENV-DAYLIGHT / ENV-DAY-1, and the retrieved evidence says: Trace bridge for ENV-DAYLIGHT / Daylight glazing fraction. The deterministic check type is ENV-DAYLIGHT. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ENV-DAY-1: Daylight: glazing area vs floor area. Clause summary: Habitable rooms provide a glazed area that is a minimum fraction of the floor area to give adequate daylight. [bridge:ENV-DAYLIGHT:a9d1d25c] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">FIRE-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">12.6</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room HALL-1 requires fire-rating metadata of at least 60 minutes in the demo profile.</p>
+            <span class='mr'>measured <b>minutes</b> vs required <b>60.0minutes</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-FIRE 8.1</b></span>
+              <span>Priority P4</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-021 concerns room HALL-1. The deterministic checker measured missing against a required value of 60.00 minutes. The rule referenced is FIRE-R001 / DEMO-FIRE 8.1, and the retrieved evidence says: Trace bridge for FIRE-R001 / Fire-rating metadata for assembly/support spaces. The deterministic check type is fire_rating_presence. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is DEMO-FIRE 8.1: Fire-rating metadata for assembly/support spaces. Clause summary: Some higher-risk spaces need fire-separation review. The demo rule checks whether fire-rating metadata exists. Threshold/requirement used by demo profile: 60 minutes [bridge:FIRE-R001:2a2a60e4] Recommended next action: Add fire-rating metadata to the BIM/room schedule..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="warning">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#d68910"></span>
+            <span class="f-rule">ZONE-R001</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">8.8</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Setback &#x27;front_m&#x27; is missing; setback compliance cannot be verified.</p>
+            <span class='mr'>measured <b>m</b> vs required <b>3.0m</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-ZONING 7.1</b></span>
+              <span>Priority P4</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-022 concerns setback front_m. The deterministic checker measured missing against a required value of 3.00 m. The rule referenced is ZONE-R001 / DEMO-ZONING 7.1, and the retrieved evidence says: Rule ZONE-R001: Minimum front setback. Check type: min_setback. Rationale: The demo profile flags designs whose front setback is below the configured zoning threshold.. Clause reference: DEMO-ZONING 7.1. Threshold: 3.0. Unit: m. Suggested actions: Move the building footprint away from the front property line.; Check local zoning exceptions.; Confirm property-line and setback inputs are correct. [rule:ZONE-R001:65097429] Recommended next action: Move the building footprint away from the front property line..</p>
+          </div></div><div class="finding" data-disc="architectural" data-sev="info">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#5d6d7e"></span>
+            <span class="f-rule">EG-R005</span>
+            <span class="f-disc">Architectural</span>
+            <span class="f-risk">6.0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Exit capacity metadata is missing, so egress capacity cannot be verified.</p>
+            <span class='mr'>measured <b>people</b> vs required <b>exit capacity metadatapeople</b></span>
+            <div class="f-meta"><span>Clause <b>DEMO-EGRESS 4.5</b></span>
+              <span>Priority P4</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding F-023 concerns project egress_capacity. The deterministic checker measured missing against a required value of exit capacity metadata people. The rule referenced is EG-R005 / DEMO-EGRESS 4.5, and the retrieved evidence says: Rule EG-R005: Minimum egress capacity. Check type: min_egress_capacity. Rationale: Exit capacity should be checked against estimated occupant load when capacity metadata is available.. Clause reference: DEMO-EGRESS 4.5. Unit: people. Suggested actions: Increase exit width/capacity.; Add additional exits.; Verify occupant-load and capacity calculations with a code consultant. [rule:EG-R005:77182649] Recommended next action: Increase exit width/capacity..</p>
+          </div></div><div class="finding" data-disc="mep" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">MEP-ELEC-CAPACITY</span>
+            <span class="f-disc">MEP</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Supply 250 kVA vs estimated 135 kVA demand.</p>
+            <span class='mr'>measured <b>250kVA</b> vs required <b>134.8kVA</b></span>
+            <div class="f-meta"><span>Clause <b>MEP-ELEC-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-003 concerns project electrical. The deterministic checker measured 250 kVA against a required value of 134.80 kVA. The rule referenced is MEP-ELEC-CAPACITY / MEP-ELEC-1, and the retrieved evidence says: Trace bridge for MEP-ELEC-CAPACITY / Electrical capacity covers estimated load. The deterministic check type is MEP-ELEC-CAPACITY. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is MEP-ELEC-1: Electrical supply capacity vs estimated load. Clause summary: The distribution board/transformer capacity should exceed the estimated connected load (a load density by use applied to floor area) with margin for diversity and growth. [bridge:MEP-ELEC-CAPACITY:f18f1f22] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">FIRE-COMPARTMENT-AREA</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">office compartment OFF-1 is 240 m2 (within the 2000 m2 limit).</p>
+            <span class='mr'>measured <b>240m2</b> vs required <b>2000m2</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-COMP-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-007 concerns room OFF-1. The deterministic checker measured 240 m2 against a required value of 2000 m2. The rule referenced is FIRE-COMPARTMENT-AREA / FIRE-COMP-1, and the retrieved evidence says: Rule FIRE-COMPARTMENT-AREA: Compartment floor area within limit. Check type: FIRE-COMPARTMENT-AREA. Rationale: fire check, basis: code.. Clause reference: FIRE-COMP-1. Suggested actions:  [rule:FIRE-COMPARTMENT-AREA:cb435d2d] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">FIRE-COMPARTMENT-AREA</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">classroom compartment CLS-1 is 90 m2 (within the 2000 m2 limit).</p>
+            <span class='mr'>measured <b>90m2</b> vs required <b>2000m2</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-COMP-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-008 concerns room CLS-1. The deterministic checker measured 90 m2 against a required value of 2000 m2. The rule referenced is FIRE-COMPARTMENT-AREA / FIRE-COMP-1, and the retrieved evidence says: Rule FIRE-COMPARTMENT-AREA: Compartment floor area within limit. Check type: FIRE-COMPARTMENT-AREA. Rationale: fire check, basis: code.. Clause reference: FIRE-COMP-1. Suggested actions:  [rule:FIRE-COMPARTMENT-AREA:cb435d2d] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">FIRE-COMPARTMENT-AREA</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">corridor compartment COR-1 is 120 m2 (within the 2000 m2 limit).</p>
+            <span class='mr'>measured <b>120m2</b> vs required <b>2000m2</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-COMP-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-009 concerns room COR-1. The deterministic checker measured 120 m2 against a required value of 2000 m2. The rule referenced is FIRE-COMPARTMENT-AREA / FIRE-COMP-1, and the retrieved evidence says: Rule FIRE-COMPARTMENT-AREA: Compartment floor area within limit. Check type: FIRE-COMPARTMENT-AREA. Rationale: fire check, basis: code.. Clause reference: FIRE-COMP-1. Suggested actions:  [rule:FIRE-COMPARTMENT-AREA:cb435d2d] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="fire" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">FIRE-COMPARTMENT-AREA</span>
+            <span class="f-disc">Fire / Life-safety</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">electrical compartment ELEC-1 is 18 m2 (within the 2000 m2 limit).</p>
+            <span class='mr'>measured <b>18m2</b> vs required <b>2000m2</b></span>
+            <div class="f-meta"><span>Clause <b>FIRE-COMP-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-010 concerns room ELEC-1. The deterministic checker measured 18 m2 against a required value of 2000 m2. The rule referenced is FIRE-COMPARTMENT-AREA / FIRE-COMP-1, and the retrieved evidence says: Rule FIRE-COMPARTMENT-AREA: Compartment floor area within limit. Check type: FIRE-COMPARTMENT-AREA. Rationale: fire check, basis: code.. Clause reference: FIRE-COMP-1. Suggested actions:  [rule:FIRE-COMPARTMENT-AREA:cb435d2d] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="plumbing" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">PLUMB-DRAIN-SLOPE</span>
+            <span class="f-disc">Plumbing</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Drain DR-1 (100 mm) gradient 1:50 vs min 1:80.</p>
+            <span class='mr'>measured <b>1:50</b> vs required <b>1:80</b></span>
+            <div class="f-meta"><span>Clause <b>PLUMB-SLOPE-1</b></span>
+              <span>Priority P3</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-015 concerns drain DR-1. The deterministic checker measured 1:50 against a required value of 1:80. The rule referenced is PLUMB-DRAIN-SLOPE / PLUMB-SLOPE-1, and the retrieved evidence says: Rule PLUMB-DRAIN-SLOPE: Drainage gradient at least minimum. Check type: PLUMB-DRAIN-SLOPE. Rationale: plumbing check, basis: code.. Clause reference: PLUMB-SLOPE-1. Suggested actions:  [rule:PLUMB-DRAIN-SLOPE:70a37335] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">ACC-RAMP-SLOPE</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Ramp RMP-1 slope 1:13.3 (within 1:12).</p>
+            <span class='mr'>measured <b>1:13.3</b> vs required <b>1:12</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-RAMP-1</b></span>
+              <span>Priority P1</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-018 concerns ramp RMP-1. The deterministic checker measured 1:13.3 against a required value of 1:12. The rule referenced is ACC-RAMP-SLOPE / ACC-RAMP-1, and the retrieved evidence says: Rule ACC-RAMP-SLOPE: Ramp slope within accessible limit. Check type: ACC-RAMP-SLOPE. Rationale: accessibility check, basis: code.. Clause reference: ACC-RAMP-1. Suggested actions:  [rule:ACC-RAMP-SLOPE:7f25dbcd] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">ACC-DOOR-WIDTH</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible door D-A clear width 1.50 m (meets 0.85 m).</p>
+            <span class='mr'>measured <b>1.5m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-DOOR-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-020 concerns door D-A. The deterministic checker measured 1.50 m against a required value of 0.85 m. The rule referenced is ACC-DOOR-WIDTH / ACC-DOOR-1, and the retrieved evidence says: Trace bridge for ACC-DOOR-WIDTH / Accessible door clear width. The deterministic check type is ACC-DOOR-WIDTH. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ACC-DOOR-1: Accessible door clear opening width. Clause summary: Doors on an accessible route provide a minimum clear opening width so a wheelchair can pass. [bridge:ACC-DOOR-WIDTH:cb8832c8] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="accessibility" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">ACC-DOOR-WIDTH</span>
+            <span class="f-disc">Accessibility</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Accessible door D-C clear width 0.90 m (meets 0.85 m).</p>
+            <span class='mr'>measured <b>0.9m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>ACC-DOOR-1</b></span>
+              <span>Priority P2</span>
+              <span>Basis code</span></div>
+            <p class="f-expl">Finding D-022 concerns door D-C. The deterministic checker measured 0.90 m against a required value of 0.85 m. The rule referenced is ACC-DOOR-WIDTH / ACC-DOOR-1, and the retrieved evidence says: Trace bridge for ACC-DOOR-WIDTH / Accessible door clear width. The deterministic check type is ACC-DOOR-WIDTH. The applicable evidence is measured_value, required_value, element, and evidence_hash from the finding. The cited clause is ACC-DOOR-1: Accessible door clear opening width. Clause summary: Doors on an accessible route provide a minimum clear opening width so a wheelchair can pass. [bridge:ACC-DOOR-WIDTH:cb8832c8] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">ENV-WWR</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room HALL-1 window-to-wall 30% (in band).</p>
+            <span class='mr'>measured <b>30%</b> vs required <b>10-40%</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-WWR-1</b></span>
+              <span>Priority P4</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-027 concerns room HALL-1. The deterministic checker measured 30% against a required value of 10-40%. The rule referenced is ENV-WWR / ENV-WWR-1, and the retrieved evidence says: Rule ENV-WWR: Window-to-wall ratio within band. Check type: ENV-WWR. Rationale: environmental check, basis: good_practice.. Clause reference: ENV-WWR-1. Suggested actions:  [rule:ENV-WWR:5acdcb16] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">ENV-WWR</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room OFF-1 window-to-wall 23% (in band).</p>
+            <span class='mr'>measured <b>23%</b> vs required <b>10-40%</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-WWR-1</b></span>
+              <span>Priority P4</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-028 concerns room OFF-1. The deterministic checker measured 23% against a required value of 10-40%. The rule referenced is ENV-WWR / ENV-WWR-1, and the retrieved evidence says: Rule ENV-WWR: Window-to-wall ratio within band. Check type: ENV-WWR. Rationale: environmental check, basis: good_practice.. Clause reference: ENV-WWR-1. Suggested actions:  [rule:ENV-WWR:5acdcb16] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="environmental" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">ENV-WWR</span>
+            <span class="f-disc">Environmental</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Room CLS-1 window-to-wall 20% (in band).</p>
+            <span class='mr'>measured <b>20%</b> vs required <b>10-40%</b></span>
+            <div class="f-meta"><span>Clause <b>ENV-WWR-1</b></span>
+              <span>Priority P4</span>
+              <span>Basis good_practice</span></div>
+            <p class="f-expl">Finding D-029 concerns room CLS-1. The deterministic checker measured 20% against a required value of 10-40%. The rule referenced is ENV-WWR / ENV-WWR-1, and the retrieved evidence says: Rule ENV-WWR: Window-to-wall ratio within band. Check type: ENV-WWR. Rationale: environmental check, basis: good_practice.. Clause reference: ENV-WWR-1. Suggested actions:  [rule:ENV-WWR:5acdcb16] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="coordination" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">COORD-DOOR-EGRESS-ACCESS</span>
+            <span class="f-disc">Coordination · Fire / Life-safety ↔ Accessibility</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Door D-A serves both egress and an accessible route; clear width 1.50 m vs stricter 0.85 m.</p>
+            <span class='mr'>measured <b>1.5m</b> vs required <b>0.85m</b></span>
+            <div class="f-meta"><span>Clause <b>—</b></span>
+              <span>Priority P2</span>
+              <span>Basis coordination</span></div>
+            <p class="f-expl">Finding X-001 concerns door D-A. The deterministic checker measured 1.50 m against a required value of 0.85 m. The rule referenced is COORD-DOOR-EGRESS-ACCESS / None, and the retrieved evidence says: Doors on an accessible route provide a minimum clear opening width so a wheelchair can pass. [clause:ACC-DOOR-1:0:4ba8be6e] Recommended next action: Escalate for professional review.</p>
+          </div></div><div class="finding" data-disc="coordination" data-sev="pass">
+          <div class="f-head" onclick="this.parentNode.classList.toggle('open')">
+            <span class="dot" style="background:#1e8449"></span>
+            <span class="f-rule">COORD-DUCT-FIRE-DAMPER</span>
+            <span class="f-disc">Coordination · MEP ↔ Fire / Life-safety</span>
+            <span class="f-risk">0</span>
+            <span class="f-tog">▾</span>
+          </div>
+          <div class="f-body">
+            <p class="f-msg">Duct EXT-1 crosses a fire-compartment boundary with a fire damper.</p>
+            <span class='mr'>measured <b>damper</b> vs required <b>fire damper</b></span>
+            <div class="f-meta"><span>Clause <b>—</b></span>
+              <span>Priority P2</span>
+              <span>Basis coordination</span></div>
+            <p class="f-expl">Finding X-006 concerns duct EXT-1. The deterministic checker measured damper against a required value of fire damper. The rule referenced is COORD-DUCT-FIRE-DAMPER / None, and the retrieved evidence says: Rule FIRE-R001: Fire-rating metadata for assembly/support spaces. Check type: fire_rating_presence. Rationale: Some higher-risk spaces need fire-separation review. The demo rule checks whether fire-rating metadata exists.. Clause reference: DEMO-FIRE 8.1. Threshold: 60. Unit: minutes. Suggested actions: Add fire-rating metadata to the BIM/room schedule.; Review separation requirements with a code consultant.; Reclassify the room if the use is incorrect. [rule:FIRE-R001:426c15e1] Recommended next action: Escalate for professional review.</p>
+          </div></div></div></section>
+
+  <div class="disclaimer"><b>Demonstration profile — not legal code.</b> All thresholds are illustrative
+  (generic_demo); substitute licensed clauses before real use. Every finding
+  is produced deterministically and is reproducible: identical input yields identical findings and evidence
+  hashes. The rule engine decides; the language model only narrates retrieved, cited evidence.</div>
+</div>
+<script>
+var discOff = {}, sevOff = {};
+function apply(){
+  document.querySelectorAll('.finding').forEach(function(el){
+    var d = el.getAttribute('data-disc'), s = el.getAttribute('data-sev');
+    el.style.display = (discOff[d] || sevOff[s]) ? 'none' : '';
+  });
+}
+document.querySelectorAll('.chip-btn').forEach(function(b){
+  b.onclick=function(){var d=b.getAttribute('data-disc');discOff[d]=!discOff[d];
+    b.classList.toggle('off',discOff[d]);apply();};});
+document.querySelectorAll('.sev-btn').forEach(function(b){
+  b.onclick=function(){var s=b.getAttribute('data-sev');sevOff[s]=!sevOff[s];
+    b.style.opacity=sevOff[s]?0.35:1;apply();};});
+</script>
+</body></html>

@@ -1,0 +1,78 @@
+{
+ "case_01_compliant_small_office.json": {
+  "expected_check_types": []
+ },
+ "case_02_small_room_and_door.json": {
+  "expected_check_types": [
+   "min_room_area",
+   "min_room_width",
+   "min_door_width",
+   "accessible_door_width"
+  ]
+ },
+ "case_03_egress_risk.json": {
+  "expected_check_types": [
+   "max_travel_distance",
+   "max_computed_travel_distance",
+   "min_exit_count_by_occupancy",
+   "min_egress_capacity",
+   "min_corridor_width",
+   "max_dead_end_corridor"
+  ]
+ },
+ "case_04_setback_risk.json": {
+  "expected_check_types": [
+   "min_setback"
+  ]
+ },
+ "case_05_connectivity_risk.json": {
+  "expected_check_types": [
+   "room_has_door",
+   "door_connectivity",
+   "max_computed_travel_distance"
+  ]
+ },
+ "case_06_data_quality_gaps.json": {
+  "expected_check_types": [
+   "required_project_fields",
+   "required_room_fields",
+   "unknown_room_use",
+   "room_has_door",
+   "max_computed_travel_distance",
+   "min_setback"
+  ]
+ },
+ "case_07_school_occupancy_capacity.json": {
+  "expected_check_types": [
+   "min_exit_count_by_occupancy",
+   "min_egress_capacity",
+   "min_corridor_width"
+  ]
+ },
+ "case_08_accessibility_fire_metadata.json": {
+  "expected_check_types": [
+   "min_door_width",
+   "accessible_door_width",
+   "fire_rating_presence"
+  ]
+ },
+ "case_09_graph_disconnected_room.json": {
+  "expected_check_types": [
+   "max_computed_travel_distance"
+  ]
+ },
+ "case_10_mixed_use_high_risk.json": {
+  "expected_check_types": [
+   "min_room_area",
+   "min_room_width",
+   "min_door_width",
+   "max_computed_travel_distance",
+   "min_corridor_width",
+   "max_dead_end_corridor",
+   "accessible_door_width",
+   "min_setback",
+   "fire_rating_presence",
+   "min_egress_capacity"
+  ]
+ }
+}

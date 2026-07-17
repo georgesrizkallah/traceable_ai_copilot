@@ -1,0 +1,100 @@
+{
+  "reviews": {
+    "architectural": {
+      "mean_ms": 55.35,
+      "median_ms": 55.33,
+      "stdev_ms": 0.72,
+      "min_ms": 53.75,
+      "findings": 24,
+      "throughput_reviews_per_s": 18.1,
+      "ms_per_finding": 2.306
+    },
+    "multidiscipline": {
+      "mean_ms": 107.38,
+      "median_ms": 106.41,
+      "stdev_ms": 2.08,
+      "min_ms": 104.53,
+      "findings": 61,
+      "throughput_reviews_per_s": 9.3,
+      "ms_per_finding": 1.76
+    },
+    "structural_capacity": {
+      "mean_ms": 88.01,
+      "median_ms": 87.75,
+      "stdev_ms": 1.22,
+      "min_ms": 86.05,
+      "findings": 53,
+      "throughput_reviews_per_s": 11.4,
+      "ms_per_finding": 1.661
+    }
+  },
+  "retrieval_search": {
+    "mean_ms": 0.74,
+    "median_ms": 0.74,
+    "stdev_ms": 0.03,
+    "min_ms": 0.68,
+    "corpus_size": 57,
+    "searches_per_s": 1351.4
+  },
+  "scaling": {
+    "points": [
+      {
+        "member_multiplier": 1,
+        "members": 5,
+        "findings": 53,
+        "mean_ms": 87.44
+      },
+      {
+        "member_multiplier": 2,
+        "members": 10,
+        "findings": 106,
+        "mean_ms": 172.7
+      },
+      {
+        "member_multiplier": 4,
+        "members": 20,
+        "findings": 212,
+        "mean_ms": 320.3
+      },
+      {
+        "member_multiplier": 8,
+        "members": 40,
+        "findings": 424,
+        "mean_ms": 656.97
+      }
+    ],
+    "ms_per_finding_growth_ratio": 0.94,
+    "interpretation": "A growth ratio near 1.0 indicates the per-finding cost is roughly constant \u2014 the review scales close to linearly in the number of findings, as the per-stage design implies."
+  },
+  "incremental_engine": {
+    "cold_pass_seconds": 0.012733,
+    "warm_pass_seconds": 0.004761,
+    "speedup_x": 2.7,
+    "cache_hit_rate_on_edit": 0.998,
+    "entities_recomputed_on_edit": 3,
+    "cold_evaluations": 1400,
+    "design_diff": {
+      "added": {},
+      "removed": {},
+      "modified": {
+        "room": [
+          "R0"
+        ]
+      },
+      "changed_count": 1
+    }
+  },
+  "optimizations_applied": [
+    {
+      "name": "precompute static per-document index structures",
+      "what": "term-frequency Counters, token sets and title tokens built once in the constructor rather than per query",
+      "effect": "review latency 279 ms -> 175 ms on the multidiscipline demo"
+    },
+    {
+      "name": "union-free Jaccard",
+      "what": "use |A|+|B|-|A n B| instead of building the union set per comparison",
+      "effect": "review latency 175 ms -> 108 ms; cumulative ~2.6x faster"
+    }
+  ],
+  "note": "Both optimisations preserve retrieval output exactly; the reproducibility lock confirms the benchmark and faithfulness artifacts are byte-identical before and after."
+}

@@ -1,0 +1,788 @@
+{
+  "generated_utc": "2026-06-26 11:27 UTC",
+  "seed": 7,
+  "python": "3.12.3",
+  "corpus_scale": {
+    "structural_samples": 12000,
+    "building_samples": 8000,
+    "rl_episodes": 4000
+  },
+  "supervised": {
+    "task": "binary failure prediction (member fails >=1 detailing check)",
+    "n_samples": 12000,
+    "n_features": 25,
+    "seed": 7,
+    "class_balance": {
+      "fail": 5725,
+      "pass": 6275
+    },
+    "mlp": {
+      "accuracy": 0.965,
+      "precision": 0.9585,
+      "recall": 0.9686,
+      "f1": 0.9635,
+      "roc_auc": 0.9952
+    },
+    "logistic_baseline": {
+      "accuracy": 0.899,
+      "precision": 0.926,
+      "recall": 0.8567,
+      "f1": 0.89,
+      "roc_auc": 0.942
+    },
+    "mlp_confusion_matrix": [
+      [
+        1509,
+        60
+      ],
+      [
+        45,
+        1386
+      ]
+    ],
+    "discipline_multiclass": {
+      "accuracy": 0.9763,
+      "macro_f1": 0.9157,
+      "classes": [
+        "structural",
+        "water_retaining"
+      ],
+      "report": {
+        "structural": {
+          "precision": 0.9865047233468286,
+          "recall": 0.9878378378378379,
+          "f1-score": 0.9871708305199189,
+          "support": 1480.0
+        },
+        "water_retaining": {
+          "precision": 0.8512396694214877,
+          "recall": 0.8373983739837398,
+          "f1-score": 0.8442622950819673,
+          "support": 123.0
+        },
+        "accuracy": 0.9762944479101684,
+        "macro avg": {
+          "precision": 0.9188721963841582,
+          "recall": 0.9126181059107888,
+          "f1-score": 0.9157165628009432,
+          "support": 1603.0
+        },
+        "weighted avg": {
+          "precision": 0.9761256830269179,
+          "recall": 0.9762944479101684,
+          "f1-score": 0.9762052972330393,
+          "support": 1603.0
+        }
+      }
+    },
+    "cross_validation": {
+      "folds": 5,
+      "roc_auc_mean": 0.9958,
+      "roc_auc_std": 0.0008,
+      "f1_mean": 0.9674,
+      "f1_std": 0.0052
+    },
+    "top_features": [
+      {
+        "feature": "cover_mm",
+        "importance": 0.30411,
+        "std": 0.00761
+      },
+      {
+        "feature": "waterstop_present",
+        "importance": 0.10312,
+        "std": 0.00385
+      },
+      {
+        "feature": "has_base_joint",
+        "importance": 0.09769,
+        "std": 0.00287
+      },
+      {
+        "feature": "exposure_severity",
+        "importance": 0.09348,
+        "std": 0.00337
+      },
+      {
+        "feature": "layers",
+        "importance": 0.04079,
+        "std": 0.00193
+      },
+      {
+        "feature": "main_bar_dia_mm",
+        "importance": 0.03948,
+        "std": 0.00245
+      },
+      {
+        "feature": "thickness_mm",
+        "importance": 0.01923,
+        "std": 0.00129
+      },
+      {
+        "feature": "available_depth_mm",
+        "importance": 0.01899,
+        "std": 0.00101
+      }
+    ],
+    "learning_curve": {
+      "sizes": [
+        900,
+        2520,
+        4140,
+        5760,
+        7380,
+        9000
+      ],
+      "train_f1": [
+        0.9023468185388845,
+        0.9617317159823378,
+        0.9730059900729262,
+        0.9719457105273359,
+        0.9881984786106128,
+        0.9817105528559528
+      ],
+      "val_f1": [
+        0.8754226104827307,
+        0.9247211157320483,
+        0.9402985939699257,
+        0.9459795613211721,
+        0.9624279259348271,
+        0.9626697479311892
+      ]
+    }
+  },
+  "building_multidiscipline": {
+    "task": "multi-discipline building failure prediction",
+    "disciplines": [
+      "fire",
+      "mep",
+      "plumbing",
+      "accessibility",
+      "environmental"
+    ],
+    "n_samples": 8000,
+    "n_features": 20,
+    "folds": 5,
+    "seed": 11,
+    "class_balance": {
+      "fail": 3863,
+      "pass": 4137
+    },
+    "cv_mlp": {
+      "roc_auc_mean": 0.9964,
+      "roc_auc_std": 0.0009,
+      "f1_mean": 0.966,
+      "f1_std": 0.006,
+      "accuracy_mean": 0.967,
+      "accuracy_std": 0.0061
+    },
+    "cv_logistic_baseline": {
+      "roc_auc_mean": 0.995,
+      "roc_auc_std": 0.001
+    },
+    "test_point": {
+      "accuracy": 0.964,
+      "f1": 0.9632,
+      "roc_auc": 0.9953
+    },
+    "discipline_multiclass": {
+      "accuracy": 0.8171,
+      "macro_f1": 0.7433,
+      "classes": [
+        "accessibility",
+        "environmental",
+        "fire",
+        "mep",
+        "plumbing"
+      ]
+    },
+    "top_features": [
+      {
+        "feature": "accessible_wc",
+        "importance": 0.14207,
+        "std": 0.00659
+      },
+      {
+        "feature": "sprinklered",
+        "importance": 0.01416,
+        "std": 0.00153
+      },
+      {
+        "feature": "num_storeys",
+        "importance": 0.01036,
+        "std": 0.00091
+      },
+      {
+        "feature": "mean_lighting_power_density",
+        "importance": 0.01011,
+        "std": 0.0009
+      },
+      {
+        "feature": "mean_glazing_fraction",
+        "importance": 0.0079,
+        "std": 0.00131
+      },
+      {
+        "feature": "mean_vent_per_m2",
+        "importance": 0.00615,
+        "std": 0.00104
+      },
+      {
+        "feature": "min_door_width_m",
+        "importance": 0.00457,
+        "std": 0.00066
+      },
+      {
+        "feature": "max_lighting_power_density",
+        "importance": 0.0035,
+        "std": 0.00027
+      }
+    ]
+  },
+  "unsupervised": {
+    "anomaly_detection": {
+      "model": "IsolationForest(n_estimators=200, contamination=0.05)",
+      "normal_flagged_rate": 0.05,
+      "injected_anomaly_detection_rate": 0.8,
+      "n_injected": 400
+    },
+    "clustering": {
+      "silhouette_by_k": {
+        "3": 0.1685,
+        "4": 0.1644,
+        "5": 0.1554,
+        "6": 0.1556
+      },
+      "best": {
+        "k": 3,
+        "silhouette": 0.1685
+      }
+    },
+    "n_samples": 12000,
+    "seed": 7
+  },
+  "retriever": {
+    "task": "clause retrieval (learning-to-rank)",
+    "n_clauses": 29,
+    "n_queries": 180,
+    "n_train_queries": 108,
+    "n_test_queries": 72,
+    "overall": {
+      "bm25": {
+        "recall@1": 0.9306,
+        "recall@3": 0.9861,
+        "mrr": 0.9595
+      },
+      "tfidf": {
+        "recall@1": 0.9583,
+        "recall@3": 0.9861,
+        "mrr": 0.9734
+      },
+      "learned": {
+        "recall@1": 0.9306,
+        "recall@3": 0.9861,
+        "mrr": 0.9595
+      }
+    },
+    "lexical_queries": {
+      "bm25": {
+        "recall@1": 0.9649,
+        "recall@3": 0.9825,
+        "mrr": 0.9751
+      },
+      "tfidf": {
+        "recall@1": 0.9649,
+        "recall@3": 0.9825,
+        "mrr": 0.9781
+      },
+      "learned": {
+        "recall@1": 0.9649,
+        "recall@3": 0.9825,
+        "mrr": 0.9751
+      }
+    },
+    "hard_paraphrased_queries": {
+      "bm25": {
+        "recall@1": 0.8,
+        "recall@3": 1.0,
+        "mrr": 0.9
+      },
+      "tfidf": {
+        "recall@1": 0.9333,
+        "recall@3": 1.0,
+        "mrr": 0.9556
+      },
+      "learned": {
+        "recall@1": 0.8,
+        "recall@3": 1.0,
+        "mrr": 0.9
+      }
+    },
+    "feature_weights": {
+      "tfidf_cosine": 2.7661,
+      "bm25": 6.8857,
+      "token_overlap": 1.3037,
+      "ref_token_match": -0.3995
+    },
+    "seed": 7
+  },
+  "reinforcement": {
+    "task": "review-triage ordering (REINFORCE policy gradient)",
+    "episodes": 4000,
+    "gamma": 0.7,
+    "seed": 7,
+    "final_learned_norm_return": 0.9981,
+    "random_norm_return": 0.7447,
+    "oracle_norm_return": 1.0,
+    "learning_curve": [
+      {
+        "episode": 200,
+        "norm_return": 0.7836
+      },
+      {
+        "episode": 400,
+        "norm_return": 0.8546
+      },
+      {
+        "episode": 600,
+        "norm_return": 0.8898
+      },
+      {
+        "episode": 800,
+        "norm_return": 0.9088
+      },
+      {
+        "episode": 1000,
+        "norm_return": 0.9211
+      },
+      {
+        "episode": 1200,
+        "norm_return": 0.9209
+      },
+      {
+        "episode": 1400,
+        "norm_return": 0.9343
+      },
+      {
+        "episode": 1600,
+        "norm_return": 0.9341
+      },
+      {
+        "episode": 1800,
+        "norm_return": 0.9366
+      },
+      {
+        "episode": 2000,
+        "norm_return": 0.9456
+      },
+      {
+        "episode": 2200,
+        "norm_return": 0.9428
+      },
+      {
+        "episode": 2400,
+        "norm_return": 0.9503
+      },
+      {
+        "episode": 2600,
+        "norm_return": 0.9458
+      },
+      {
+        "episode": 2800,
+        "norm_return": 0.9474
+      },
+      {
+        "episode": 3000,
+        "norm_return": 0.9495
+      },
+      {
+        "episode": 3200,
+        "norm_return": 0.9516
+      },
+      {
+        "episode": 3400,
+        "norm_return": 0.9584
+      },
+      {
+        "episode": 3600,
+        "norm_return": 0.9561
+      },
+      {
+        "episode": 3800,
+        "norm_return": 0.963
+      },
+      {
+        "episode": 4000,
+        "norm_return": 0.9606
+      }
+    ],
+    "policy_weights": {
+      "risk": 3.6981,
+      "priority": -0.239,
+      "is_fail": 3.4756,
+      "is_warning": 1.2329,
+      "is_water_retaining": -0.199,
+      "is_structural": 0.0787
+    }
+  },
+  "reinforcement_actor_critic": {
+    "method": "advantage actor-critic (REINFORCE with a learned value baseline)",
+    "mdp": {
+      "state": "remaining findings + step index",
+      "action": "which finding to surface next",
+      "reward": "finding risk discounted by position (gamma^t)",
+      "return": "discounted sum of rewards; oracle sorts by risk"
+    },
+    "episodes": 4000,
+    "gamma": 0.7,
+    "seed": 7,
+    "final_learned_norm_return": 0.9912,
+    "greedy_norm_return": 1.0,
+    "random_norm_return": 0.7709,
+    "oracle_norm_return": 1.0,
+    "advantage_variance_with_learned_baseline": 0.00524,
+    "advantage_variance_with_random_baseline": 0.01824,
+    "variance_reduction_fraction": 0.7125,
+    "learning_curve": [
+      {
+        "episode": 200,
+        "norm_return": 0.7989
+      },
+      {
+        "episode": 400,
+        "norm_return": 0.8158
+      },
+      {
+        "episode": 600,
+        "norm_return": 0.8389
+      },
+      {
+        "episode": 800,
+        "norm_return": 0.8556
+      },
+      {
+        "episode": 1000,
+        "norm_return": 0.8629
+      },
+      {
+        "episode": 1200,
+        "norm_return": 0.8749
+      },
+      {
+        "episode": 1400,
+        "norm_return": 0.8918
+      },
+      {
+        "episode": 1600,
+        "norm_return": 0.8881
+      },
+      {
+        "episode": 1800,
+        "norm_return": 0.9063
+      },
+      {
+        "episode": 2000,
+        "norm_return": 0.91
+      },
+      {
+        "episode": 2200,
+        "norm_return": 0.8981
+      },
+      {
+        "episode": 2400,
+        "norm_return": 0.9229
+      },
+      {
+        "episode": 2600,
+        "norm_return": 0.9321
+      },
+      {
+        "episode": 2800,
+        "norm_return": 0.9267
+      },
+      {
+        "episode": 3000,
+        "norm_return": 0.9361
+      },
+      {
+        "episode": 3200,
+        "norm_return": 0.9391
+      },
+      {
+        "episode": 3400,
+        "norm_return": 0.9462
+      },
+      {
+        "episode": 3600,
+        "norm_return": 0.9397
+      },
+      {
+        "episode": 3800,
+        "norm_return": 0.9408
+      },
+      {
+        "episode": 4000,
+        "norm_return": 0.9458
+      }
+    ],
+    "policy_weights": {
+      "risk": 4.9382,
+      "priority": 0.1507,
+      "is_fail": 1.1312,
+      "is_warning": 0.2973,
+      "is_water_retaining": 0.045,
+      "is_structural": 0.2293
+    },
+    "honest_appraisal": "On this task a greedy sort-by-risk is already near-optimal, so the headline is not that the agent beats greedy \u2014 it is that the agent recovers a near-oracle ordering purely from a scalar reward, with no rule telling it that risk should come first, and that the learned value baseline reduces the policy-gradient variance substantially versus a naive random baseline, which is the standard reason actor-critic is preferred over vanilla REINFORCE. The method is reported honestly: it is a sound, more sophisticated optimiser for a problem whose optimum is known, which is exactly why it can be validated against an oracle."
+  },
+  "graph_neural_network": {
+    "method": "graph convolutional network (from scratch, NumPy)",
+    "task": "per-room relational risk: cannot reach the exit within a 2-hop budget",
+    "propagation_rule": "H_next = relu( A_hat @ H @ W ),  A_hat = D^-1/2 (A+I) D^-1/2",
+    "graph_model": {
+      "test_auc": 1.0,
+      "test_bce": 0.0002
+    },
+    "ablation_no_graph_mlp": {
+      "test_auc": 0.77,
+      "test_bce": 0.5377
+    },
+    "graph_uplift_auc": 0.23,
+    "purely_relational_label_fraction": 0.517,
+    "gradient_check_max_rel_error": 5.97564791678959e-10,
+    "gradient_check_passed": true,
+    "n_train_graphs": 240,
+    "n_test_graphs": 80,
+    "honest_appraisal": "The label here is purely relational \u2014 whether a room can reach the exit within two hops \u2014 and area and width are deliberately label-irrelevant distractors. The graph-removed model has identical capacity but can only see each room locally, so it cannot compute multi-hop reachability and plateaus well below the graph model. The large AUC gap is therefore clean evidence that the relational structure, not the parameter count, is what solves the task. This is the honest justification for using a graph neural network in this domain rather than a generic classifier: egress and connectivity are graph properties, and only a model that respects the graph can represent them. On rule-derived tabular tasks elsewhere in the project, by contrast, a linear model already suffices \u2014 sophistication is applied where the problem warrants it, not for its own sake."
+  },
+  "regression": {
+    "task": "predict EC2 capacity utilisation (regression surrogate)",
+    "n_samples": 5000,
+    "n_features": 11,
+    "seed": 13,
+    "target": "max(flexure, shear, deflection) utilisation, clipped to [0,3]",
+    "models": {
+      "linear_baseline": {
+        "r2": 0.6739,
+        "mae": 0.3589,
+        "rmse": 0.4503,
+        "cv_r2_mean": 0.6563,
+        "cv_r2_std": 0.0053
+      },
+      "gradient_boosting": {
+        "r2": 0.9362,
+        "mae": 0.1515,
+        "rmse": 0.1991,
+        "cv_r2_mean": 0.9293,
+        "cv_r2_std": 0.0026
+      },
+      "mlp_regressor": {
+        "r2": 0.9773,
+        "mae": 0.0825,
+        "rmse": 0.1188,
+        "cv_r2_mean": 0.9779,
+        "cv_r2_std": 0.0017
+      }
+    },
+    "best_model": "mlp_regressor"
+  },
+  "numpy_neural_net": {
+    "task": "from-scratch NumPy MLP (failure classification)",
+    "architecture": [
+      25,
+      64,
+      32,
+      1
+    ],
+    "optimiser": "Adam",
+    "dropout": 0.1,
+    "epochs": 60,
+    "test_accuracy": 0.9797,
+    "test_roc_auc": 0.9981,
+    "final_train_bce": 0.0178,
+    "gradient_check_max_rel_error": 6.737148342787856e-09,
+    "gradient_check_passed": true
+  },
+  "model_zoo": {
+    "task": "failure classification \u2014 comparative model zoo",
+    "n_samples": 8000,
+    "seed": 7,
+    "models": {
+      "logistic": {
+        "accuracy": 0.9095,
+        "f1": 0.902,
+        "roc_auc": 0.9482,
+        "pr_auc": 0.9598,
+        "brier": 0.0781
+      },
+      "mlp": {
+        "accuracy": 0.9605,
+        "f1": 0.9587,
+        "roc_auc": 0.9941,
+        "pr_auc": 0.9938,
+        "brier": 0.0287
+      },
+      "random_forest": {
+        "accuracy": 0.9585,
+        "f1": 0.9579,
+        "roc_auc": 0.995,
+        "pr_auc": 0.9944,
+        "brier": 0.0373
+      },
+      "gradient_boosting": {
+        "accuracy": 0.9755,
+        "f1": 0.9742,
+        "roc_auc": 0.9983,
+        "pr_auc": 0.9981,
+        "brier": 0.0204
+      },
+      "hist_gradient_boosting": {
+        "accuracy": 0.991,
+        "f1": 0.9906,
+        "roc_auc": 0.9997,
+        "pr_auc": 0.9997,
+        "brier": 0.0074
+      }
+    },
+    "best_by_roc_auc": "hist_gradient_boosting"
+  },
+  "conformal": {
+    "task": "split conformal prediction (coverage guarantee)",
+    "n_calibration": 2000,
+    "n_test": 2000,
+    "nonconformity": "1 - p(true class)",
+    "results": {
+      "alpha_0.05": {
+        "target_coverage": 0.95,
+        "empirical_coverage": 0.956,
+        "avg_set_size": 0.966,
+        "qhat": 0.3643
+      },
+      "alpha_0.1": {
+        "target_coverage": 0.9,
+        "empirical_coverage": 0.904,
+        "avg_set_size": 0.904,
+        "qhat": 0.2157
+      },
+      "alpha_0.2": {
+        "target_coverage": 0.8,
+        "empirical_coverage": 0.79,
+        "avg_set_size": 0.791,
+        "qhat": 0.098
+      }
+    },
+    "seed": 7
+  },
+  "hyperparameter_search": {
+    "task": "MLP hyperparameter search (randomised, 4-fold, ROC-AUC)",
+    "n_iter": 20,
+    "best_cv_roc_auc": 0.9981,
+    "best_params": {
+      "activation": "relu",
+      "alpha": 6.4e-05,
+      "hidden_layer_sizes": [
+        128,
+        64,
+        32
+      ],
+      "learning_rate_init": 0.022124
+    },
+    "seed": 7
+  },
+  "design_embedding": {
+    "task": "design-space embedding (PCA + t-SNE)",
+    "n_samples": 2500,
+    "pca_explained_variance_ratio": [
+      0.2105,
+      0.1055
+    ],
+    "seed": 7
+  },
+  "critical_diagnostics": {
+    "label_shuffle_test": {
+      "real_label_auc": 0.9618,
+      "shuffled_label_auc_mean": 0.5015,
+      "shuffled_label_auc_std": 0.0464,
+      "collapses_to_chance": true,
+      "interpretation": "Shuffled-label AUC ~0.5 confirms the signal is in the feature-label relationship, not leakage or an evaluation artefact."
+    },
+    "learning_curve": {
+      "points": [
+        {
+          "n_train": 210,
+          "train_auc": 0.5651,
+          "test_auc": 0.5557
+        },
+        {
+          "n_train": 420,
+          "train_auc": 0.9382,
+          "test_auc": 0.9115
+        },
+        {
+          "n_train": 840,
+          "train_auc": 0.9582,
+          "test_auc": 0.9297
+        },
+        {
+          "n_train": 1680,
+          "train_auc": 0.9539,
+          "test_auc": 0.9447
+        },
+        {
+          "n_train": 2940,
+          "train_auc": 0.9626,
+          "test_auc": 0.9567
+        },
+        {
+          "n_train": 4200,
+          "train_auc": 0.992,
+          "test_auc": 0.9842
+        }
+      ],
+      "final_generalisation_gap": 0.0078,
+      "interpretation": "A small train/test gap at full size indicates the model is not badly over-fitting; a flat tail indicates added data yields little."
+    },
+    "feature_group_ablation": {
+      "baseline_auc": 0.9618,
+      "ablations": {
+        "cover_exposure": {
+          "auc_without_group": 0.9469,
+          "auc_drop": 0.015,
+          "n_features_removed": 2
+        },
+        "reinforcement": {
+          "auc_without_group": 0.9479,
+          "auc_drop": 0.014,
+          "n_features_removed": 7
+        },
+        "geometry": {
+          "auc_without_group": 0.9587,
+          "auc_drop": 0.0032,
+          "n_features_removed": 5
+        },
+        "water_retaining": {
+          "auc_without_group": 0.9682,
+          "auc_drop": -0.0064,
+          "n_features_removed": 3
+        }
+      },
+      "interpretation": "The group whose removal drops AUC most carries the most non-redundant signal."
+    },
+    "expected_calibration_error": {
+      "expected_calibration_error": 0.0329,
+      "bins": 10,
+      "interpretation": "ECE is the average gap between predicted confidence and observed accuracy; lower is better-calibrated."
+    },
+    "distribution_shift_test": {
+      "in_distribution_auc": 0.9618,
+      "shifted_auc": 0.8854,
+      "degradation": 0.0765,
+      "interpretation": "AUC drop under geometric shift estimates how far the model can be trusted beyond the distribution it was trained on. This is a limitation, not a defect: production needs real, varied data."
+    },
+    "circularity_analysis": {
+      "linear_auc": 0.9449,
+      "shallow_tree_auc": 0.9183,
+      "interpretation": "Because labels come from threshold rules, even a linear model and a depth-3 tree recover much of the signal. The neural net's marginal gain over these is the honest measure of what 'learning' adds here; the value of the ML layer is in anomaly detection, ranking, calibrated uncertainty and the upgrade path to real labels, not in beating the rules it was trained on."
+    }
+  }
+}
